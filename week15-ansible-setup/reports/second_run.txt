@@ -1,0 +1,19 @@
+PLAY [Configure nginx web server] **********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install nginx package] ***************************************************
+ok: [localhost]
+
+TASK [Ensure web root directory exists] ****************************************
+ok: [localhost]
+
+TASK [Deploy index.html web content] *******************************************
+ok: [localhost]
+
+TASK [Ensure nginx service is started and enabled] *****************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
