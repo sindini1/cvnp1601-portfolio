@@ -37,8 +37,10 @@ def verify_full():
     verify_runtime()
     assert re.search(r'localhost\s+:.*changed=0\s+unreachable=0\s+failed=0', read('reports/approved_run.txt'))
     scope = read('reports/privilege_scope.txt')
-    assert scope.count('DENIED as expected') == 5
-    assert 'PASS: approved deployment succeeds' in scope and 'Exit status: 0' in scope
+    # Command headers quote the script too; count only actual result lines.
+    assert len(re.findall(r'^DENIED as expected \(exit [1-9]\d*\):.*$', scope, re.M)) == 5
+    assert re.search(r'^PASS: approved deployment succeeds', scope, re.M)
+    assert re.search(r'\nExit status: 0\s*\Z', scope)
     manifest = json.loads(read('screenshots/manifest.json'))
     assert manifest['kind'] == 'native-terminal-captures' and manifest['complete']
     assert manifest['user'] == 'sindini' and manifest['hostname'] == 'cvnp1601-lab'
