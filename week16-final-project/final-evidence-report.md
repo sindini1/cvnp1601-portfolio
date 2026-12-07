@@ -1,22 +1,24 @@
 # Final Evidence Report — CVNP1601 Week 16
 
 **Author:** Sincere Harvey  
-**Hostname:** `runnervmdxvd2`  
-**UTC timestamp:** 2026-12-07T16:28:23+00:00  
-**Execution environment:** GitHub Actions Ubuntu runner  
-**Source commit:** `90b8e0981aa97d8df8d66c65b1f836559932c56b`  
+**Hostname:** `cvnp1601-lab`  
+**UTC timestamp:** 2026-12-07T17:41:59+00:00  
+**Execution environment:** GitHub-hosted Ubuntu 24.04 VM  
+**Source commit:** `e3500310d7e54c355e0d2f506f7e8e5c2963dc2e`  
 **Deployment evidence status:** **PASS**
 
-**Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47866308689
+**Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47881255888
 
 ## Execution scope and limitations
 
 The required live deployment captures passed, including a second run with zero changes.
-I validated the deployment through GitHub Actions on an Ubuntu host. The saved
-reports retain that host's actual hostname and timestamps. My lab VM is named
-`cvnp1601-lab`. The CI run verifies deployment, idempotency, HTTP access, rollback,
-and Docker daemon restart recovery. Full host reboot verification is documented
-as a separate procedure in `week16-diagnosis.md` and was not part of this test run.
+I validated the deployment on a fresh GitHub-hosted Ubuntu 24.04 VM. The workflow
+sets its actual hostname to `cvnp1601-lab` and creates the ordinary Linux account
+`sindini` for terminal screenshots. Privileged deployment runs through the
+authorized CI administrator. The ordinary account independently runs read-only
+checks and views the saved command reports without extra sudo or Docker-group
+rights. Full host reboot verification remains the separate procedure documented
+in `week16-diagnosis.md`.
 
 ## All-six production standards
 
@@ -30,15 +32,15 @@ need successful runtime evidence; source code alone cannot establish them.
 - [x] **Network state documented before exposure:** `reports/network_before.txt`, `reports/network_after.txt`, and inspect confirm loopback publishing.
 - [x] **Hostname and timestamp in report header:** Recorded below; execution environment is explicitly identified.
 
-## Dark evidence views
+## Native VM terminal screenshots
 
-I included [dark transcript images](README.md#evidence-images) for the project structure,
-initial commit, inventory, ping, playbook, settings, syntax/check mode, both run
-recaps, Docker state/logs/inspection, curl, permissions, README, rollback, Git history,
-and report checklist. The main README links each image to its source, and the
-manifest records source file hashes and excerpt details. These are rendered views
-of the saved evidence. Original
-VM terminal screenshots can be added after running the project on `cvnp1601-lab`.
+The [terminal screenshot gallery](README.md#evidence-images) contains real display
+captures from the cloud VM. The green prompt expands Bash's actual username and
+hostname. `screenshots/vm-identity.png` shows independent identity checks. The
+manifest records the command, exit code, capture time, account, hostname, source
+file hash, and image hash for every frame. Some frames show live unprivileged
+checks; the others show explicitly selected saved output from the same VM.
+The file audit verifies 23 complete native captures before the evidence commit.
 
 ## Repository tree
 
@@ -87,9 +89,15 @@ reports/rollback-20261207T162806-6050/context.txt
 reports/rollback-20261207T162806-6050/inspect.json
 reports/rollback-20261207T162806-6050/volume-after.json
 reports/rollback-20261207T162806-6050/volume-before.json
+reports/rollback-20261207T174119-6479/container.log
+reports/rollback-20261207T174119-6479/context.txt
+reports/rollback-20261207T174119-6479/inspect.json
+reports/rollback-20261207T174119-6479/volume-after.json
+reports/rollback-20261207T174119-6479/volume-before.json
 reports/rollback_test.txt
 reports/runtime_assertions.txt
 reports/syntax_check.txt
+reports/vm_identity.txt
 reports/volume.txt
 requirements.txt
 requirements.yml
@@ -116,9 +124,10 @@ screenshots/task04-rollback.png
 screenshots/task05-final-report.png
 screenshots/task05-git-history.png
 screenshots/task06-daemon-restart.png
+screenshots/vm-identity.png
 scripts/assert-runtime.py
+scripts/capture-vm-terminal.py
 scripts/capture.sh
-scripts/render-evidence-images.py
 scripts/render-report.py
 scripts/rollback.sh
 scripts/run-project.sh

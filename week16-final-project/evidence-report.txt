@@ -1,9 +1,10 @@
 CVNP1601 Week 16 evidence report
-Hostname: 949be5bab2b5
-UTC: 2026-12-07T17:01:05Z
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T17:42:00Z
 
 FOUND    screenshots/manifest.json
-FOUND    scripts/render-evidence-images.py
+FOUND    screenshots/vm-identity.png
+FOUND    scripts/capture-vm-terminal.py
 FOUND    inventory.ini
 FOUND    site.yml
 FOUND    vars.yml
@@ -27,6 +28,7 @@ FOUND    scripts/rollback.sh
 FOUND    reports/initial_structure.txt
 FOUND    reports/initial_commit.txt
 FOUND    reports/environment.txt
+FOUND    reports/vm_identity.txt
 FOUND    reports/inventory.txt
 FOUND    reports/ping.txt
 FOUND    reports/syntax_check.txt
@@ -75,4 +77,5 @@ FOUND    screenshots/task05-git-history.png
 FOUND    screenshots/task06-daemon-restart.png
 
 Missing required files: 0
+Native VM terminal screenshots: PASS (23 real display captures, identity and hashes verified)
 Deployment verification: PASS

@@ -1,10 +1,10 @@
-Hostname: runnervmdxvd2
-UTC: 2026-12-07T16:28:06Z
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T17:41:19Z
 Command: bash scripts/rollback.sh 
 
 final-web
 final-web
-Preserved logs, configuration, and final-web-data. Evidence: reports/rollback-20261207T162806-6050
+Preserved logs, configuration, and final-web-data. Evidence: reports/rollback-20261207T174119-6479
 Restore: ansible-playbook -i inventory.ini site.yml
 
 Exit status: 0

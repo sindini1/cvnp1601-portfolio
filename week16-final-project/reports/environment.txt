@@ -1,9 +1,10 @@
-Hostname: runnervmdxvd2
-UTC: 2026-12-07T16:27:17Z
-Command: bash -c hostname\;\ date\ -u\ +%FT%TZ\;\ cat\ /etc/os-release\;\ cat\ /proc/sys/kernel/random/boot_id\;\ ansible\ --version 
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T17:40:43Z
+Command: bash -c id\;\ hostname\;\ date\ -u\ +%FT%TZ\;\ cat\ /etc/os-release\;\ cat\ /proc/sys/kernel/random/boot_id\;\ ansible\ --version 
 
-runnervmdxvd2
-2026-12-07T16:27:17Z
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),116(docker),999(systemd-journal)
+cvnp1601-lab
+2026-12-07T17:40:43Z
 PRETTY_NAME="Ubuntu 24.04.5 LTS"
 NAME="Ubuntu"
 VERSION_ID="24.04"
@@ -17,14 +18,14 @@ BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
 PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
 UBUNTU_CODENAME=noble
 LOGO=ubuntu-logo
-5fe2ae40-a5b9-442a-8d5c-85a0a63c857f
+93b23489-6fd6-4efe-b3bf-3e4aaf755107
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
   from cryptography.hazmat.primitives.asymmetric.dsa import (
 ansible [core 2.19.4]
   config file = /home/runner/work/cvnp1601-portfolio/cvnp1601-portfolio/week16-final-project/ansible.cfg
   configured module search path = ['/home/runner/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
   ansible python module location = /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible
-  ansible collection location = /home/runner/.ansible/collections:/usr/share/ansible/collections
+  ansible collection location = /tmp/week16-collections
   executable location = /opt/hostedtoolcache/Python/3.12.16/x64/bin/ansible
   python version = 3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0] (/opt/hostedtoolcache/Python/3.12.16/x64/bin/python)
   jinja version = 3.1.6

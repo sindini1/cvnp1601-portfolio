@@ -1,178 +1,309 @@
-[
-  {
-    "file": "task01-structure.png",
-    "task": 1,
-    "title": "Task 1 | Initial repository structure",
-    "source": "reports/initial_structure.txt",
-    "selection": "Complete source file",
-    "source_sha256": "62a909741b4403e8108e93bb63c157bbc8a98dfa047228f49c2760d8aaf6a9e2"
-  },
-  {
-    "file": "task01-first-commit.png",
-    "task": 1,
-    "title": "Task 1 | Initial Git commit",
-    "source": "reports/initial_commit.txt",
-    "selection": "Complete source file",
-    "source_sha256": "8f16c53cd77eff159499a34f87d84541b142b9c4204adcd2e46abb4b71f3b60a"
-  },
-  {
-    "file": "task02-inventory.png",
-    "task": 2,
-    "title": "Task 2 | Scoped Ansible inventory",
-    "source": "reports/inventory.txt",
-    "selection": "Complete source file",
-    "source_sha256": "fd5cf0f8c4f46a58d493948726ae71a7fc4c49a920cd3a5187ae5b5a2fa311a7"
-  },
-  {
-    "file": "task02-ping.png",
-    "task": 2,
-    "title": "Task 2 | Ansible ping",
-    "source": "reports/ping.txt",
-    "selection": "Complete source file",
-    "source_sha256": "5400d557b54f03f2a32beee02d13e6556c4c0ffe4a0dc406fd5b106df5f23ac0"
-  },
-  {
-    "file": "task02-playbook.png",
-    "task": 2,
-    "title": "Task 2 | Playbook: prepare the host",
-    "source": "site.yml",
-    "selection": "Source lines 1-75",
-    "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af"
-  },
-  {
-    "file": "task02-container-tasks.png",
-    "task": 2,
-    "title": "Task 2 | Playbook: container settings",
-    "source": "site.yml",
-    "selection": "Source lines 130-172",
-    "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af"
-  },
-  {
-    "file": "task02-settings.png",
-    "task": 2,
-    "title": "Task 2 | Explicit deployment values",
-    "source": "vars.yml",
-    "selection": "Complete source file",
-    "source_sha256": "f5a668dbd0508795a4e597d5c48811ffb0ae5ea79d596d5f5dd73c11e1c40c4b"
-  },
-  {
-    "file": "task02-syntax-check.png",
-    "task": 2,
-    "title": "Task 2 | Syntax check passed",
-    "source": "reports/syntax_check.txt",
-    "selection": "Complete source file",
-    "source_sha256": "24a5ccf28c96626a5302f868e12a42d38b857ca9f44d9ff2d3c84a7bfdefded1"
-  },
-  {
-    "file": "task02-check-mode.png",
-    "task": 2,
-    "title": "Task 2 | Check mode and its boundaries",
-    "source": "reports/check_mode.txt",
-    "selection": "Complete source file",
-    "source_sha256": "3c110bfcb6265863a42b084c60dcc2d6c0e504240dae9179334bfbe4ab562c85"
-  },
-  {
-    "file": "task03-first-run.png",
-    "task": 3,
-    "title": "Task 3 | First deployment run",
-    "source": "reports/final_first_run.txt",
-    "selection": "Recorded header, final tasks, and recap excerpt",
-    "source_sha256": "316c3ccb9d72480270afd8008fed9da07153859d4da995f9fed50eedf8ef5ef1"
-  },
-  {
-    "file": "task03-second-run.png",
-    "task": 3,
-    "title": "Task 3 | Second run: changed=0",
-    "source": "reports/final_second_run.txt",
-    "selection": "Recorded header, final tasks, and recap excerpt",
-    "source_sha256": "077a84269c31ef241de6897c5eed8e8b762b0f1c1ed3827e461b96643348e223"
-  },
-  {
-    "file": "task03-container.png",
-    "task": 3,
-    "title": "Task 3 | Running container and published port",
-    "source": "reports/docker_ps.txt",
-    "selection": "Complete source file",
-    "source_sha256": "2b3eaad8c9f7b244da6e3ec0be0c94ed1a70b0af6130e29d9a4b30d3a05748b0"
-  },
-  {
-    "file": "task03-logs.png",
-    "task": 3,
-    "title": "Task 3 | Timestamped container logs",
-    "source": "reports/docker_logs.txt",
-    "selection": "Complete source file",
-    "source_sha256": "fe82c63be447a488d68284c403e7ff17739ab118cdfade2bcb11106cfd02a7ad"
-  },
-  {
-    "file": "task03-inspect.png",
-    "task": 3,
-    "title": "Task 3 | Docker inspection",
-    "source": "reports/docker_inspect.json",
-    "selection": "Selected fields from the recorded inspection JSON",
-    "source_sha256": "2b9dff2dd3835ecc4edd527992dede41199b23cb8f7c317b4d38dc900728dcdf"
-  },
-  {
-    "file": "task03-volume.png",
-    "task": 3,
-    "title": "Task 3 | Named persistent volume",
-    "source": "reports/volume.txt",
-    "selection": "Complete source file",
-    "source_sha256": "c11d3bb8709dc3df81be2692ba980bfb5e11f59a21592b1808b8b24302732b08"
-  },
-  {
-    "file": "task03-curl.png",
-    "task": 3,
-    "title": "Task 3 | Host HTTP verification: 200 OK",
-    "source": "reports/curl.txt",
-    "selection": "Complete source file",
-    "source_sha256": "5a7de8acefef5a04ec591179f5785a49d6afd819391407e67809881a2b7aa42b"
-  },
-  {
-    "file": "task03-permissions.png",
-    "task": 3,
-    "title": "Task 3 | File permission verification",
-    "source": "reports/permissions.txt",
-    "selection": "Complete source file",
-    "source_sha256": "21772c7a1551469a1565a68ea42f28ac67b53bd110be13636ed9ed9aa1a8ec05"
-  },
-  {
-    "file": "task04-readme.png",
-    "task": 4,
-    "title": "Task 4 | README and AI tool use statement",
-    "source": "README.md",
-    "selection": "README opening sections",
-    "source_sha256": "97f6a99199ab7897983b7e71285caaf92788a4ea6aa40b04383b601123412793"
-  },
-  {
-    "file": "task04-rollback.png",
-    "task": 4,
-    "title": "Task 4 | Evidence before rollback; retain the volume",
-    "source": "README.md",
-    "selection": "Rollback and restoration section",
-    "source_sha256": "97f6a99199ab7897983b7e71285caaf92788a4ea6aa40b04383b601123412793"
-  },
-  {
-    "file": "task05-git-history.png",
-    "task": 5,
-    "title": "Task 5 | Meaningful Git history",
-    "source": "reports/git_history.txt",
-    "selection": "Complete source file",
-    "source_sha256": "d6a956a48fb4ae9632eccbcba46289a6fa0e21308dded0e6591f24e80dd3f039"
-  },
-  {
-    "file": "task05-final-report.png",
-    "task": 5,
-    "title": "Task 5 | Report header and production standards",
-    "source": "final-evidence-report.md",
-    "selection": "Header, execution scope, and all-six standards checklist",
-    "source_sha256": "0401f5a3c625cd49b82366b63a9782f8e67885ac2c116b19d6ded994e4cd997e"
-  },
-  {
-    "file": "task06-daemon-restart.png",
-    "task": 6,
-    "title": "Additional test | Recovery after Docker restart",
-    "source": "reports/daemon_restart.txt",
-    "selection": "Complete source file",
-    "source_sha256": "b8f0f8701d236339e03ed9655db7d0e01e1937ff83543581ca4d481531d78475"
-  }
-]
+{
+  "kind": "native-terminal-captures",
+  "complete": true,
+  "hostname": "cvnp1601-lab",
+  "user": "sindini",
+  "source_commit": "e3500310d7e54c355e0d2f506f7e8e5c2963dc2e",
+  "environment": "Fresh GitHub-hosted Ubuntu 24.04 VM",
+  "images": [
+    {
+      "file": "vm-identity.png",
+      "task": 0,
+      "title": "Actual VM and account identity",
+      "source": "reports/vm_identity.txt",
+      "command": "whoami; hostname; uname -s; systemctl is-active docker; systemctl is-enabled docker",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:44.601135+00:00",
+      "source_sha256": "fd806c236b8d4f4e0ad61b7e72341a1d5589eaf27a799bfb7c1166e8a941c4c5",
+      "image_sha256": "2d5269cdb717ac34585e672f795a215d9bd5290a356fa222dfc90d08fdc7da66"
+    },
+    {
+      "file": "task01-structure.png",
+      "task": 1,
+      "title": "Initial repository structure",
+      "source": "reports/initial_structure.txt",
+      "command": "cat \"$project/reports/initial_structure.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:45.238352+00:00",
+      "source_sha256": "23fe3d33219e71bb39e63ab0d404542ad0a33cc1e174254759a26e8e26773f41",
+      "image_sha256": "5b403479dc5bfb9bb2b7c362ded1436c23ef6987ff4a0360d2dc590ead683f92"
+    },
+    {
+      "file": "task01-first-commit.png",
+      "task": 1,
+      "title": "First structure commit",
+      "source": "reports/initial_commit.txt",
+      "command": "cat \"$project/reports/initial_commit.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:45.845911+00:00",
+      "source_sha256": "c161e24fb4c76a2ef775a3de97fd3acbc0b9f9951250b38141b8b3fdb445d4cb",
+      "image_sha256": "eaf2d57d02ffb9c2563837c293554b11aa36da4ea2c59cbab66bfda0ea86053b"
+    },
+    {
+      "file": "task02-inventory.png",
+      "task": 2,
+      "title": "Scoped inventory",
+      "source": "reports/inventory.txt",
+      "command": "ansible-inventory -i \"$project/inventory.ini\" --list",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:46.756401+00:00",
+      "source_sha256": "b509a68dc2c3310cc1c8bb9bbe6dc7612be210700cdaeef7cabcdf2ca3c3627f",
+      "image_sha256": "520705bce4f48885fe77d532d6bfa66f02d9d69707d0ff5857beb33576b8322e"
+    },
+    {
+      "file": "task02-ping.png",
+      "task": 2,
+      "title": "Live Ansible ping",
+      "source": "reports/ping.txt",
+      "command": "ansible web -i \"$project/inventory.ini\" -m ping",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:48.063065+00:00",
+      "source_sha256": "0fbe9fe8c3f03d2cc99356e5e5aee9f9784fedd42f9d4a5b9d826f54388c245d",
+      "image_sha256": "3d6c054bfc76b8a8b21f3c129305b04949363b8b012f86a5c742668dacd61d02"
+    },
+    {
+      "file": "task02-playbook.png",
+      "task": 2,
+      "title": "Scoped play and enabled Docker service",
+      "source": "site.yml",
+      "command": "sed -n \"1,24p;42,60p\" \"$project/site.yml\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:48.679740+00:00",
+      "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af",
+      "image_sha256": "b59c3b2359b788506e8775546214831cd722c266a84e96449e2d95eaa9050e2d"
+    },
+    {
+      "file": "task02-container-tasks.png",
+      "task": 2,
+      "title": "Container task excerpt",
+      "source": "site.yml",
+      "command": "sed -n \"130,165p\" \"$project/site.yml\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:49.296433+00:00",
+      "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af",
+      "image_sha256": "c9f27f66d5c70c463b77122dad3447ac39adadb98a48e8af5523544b6ec11320"
+    },
+    {
+      "file": "task02-settings.png",
+      "task": 2,
+      "title": "Explicit deployment settings",
+      "source": "vars.yml",
+      "command": "cat \"$project/vars.yml\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:49.900334+00:00",
+      "source_sha256": "f5a668dbd0508795a4e597d5c48811ffb0ae5ea79d596d5f5dd73c11e1c40c4b",
+      "image_sha256": "82420a05f21d48d3a8831437da68cba3665c12290f5ce29b3999223b4da54372"
+    },
+    {
+      "file": "task02-syntax-check.png",
+      "task": 2,
+      "title": "Live syntax check",
+      "source": "reports/syntax_check.txt",
+      "command": "ansible-playbook -i \"$project/inventory.ini\" \"$project/site.yml\" --syntax-check",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:50.908318+00:00",
+      "source_sha256": "00c3bf75342ce73d1b0888dc554efbd900c00c63997961dd683640c1e81e8eeb",
+      "image_sha256": "117393ea5ecb436dc8adeb4e8697d3464e5469ef050fa90914803248bdf66497"
+    },
+    {
+      "file": "task02-check-mode.png",
+      "task": 2,
+      "title": "Saved check-mode result",
+      "source": "reports/check_mode.txt",
+      "command": "tail -n 35 \"$project/reports/check_mode.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:51.523509+00:00",
+      "source_sha256": "ece537e8cbf04414f2d0cdbc116c57f1bdf6270e1b3af622f91140c567549927",
+      "image_sha256": "725c77aafdb2f73a4c41cfb1de338a6297f61d054c69e27e26e7287b6c4687af"
+    },
+    {
+      "file": "task03-first-run.png",
+      "task": 3,
+      "title": "First deployment recap",
+      "source": "reports/final_first_run.txt",
+      "command": "tail -n 34 \"$project/reports/final_first_run.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:52.136755+00:00",
+      "source_sha256": "2241da229e120134158a028e7e4e7c955586d7177380200fb1d94fa30c201b27",
+      "image_sha256": "1d5db72dfc7e41b1f4e4de219850565e07cb1722374474ab31bf5c6eb61e0cae"
+    },
+    {
+      "file": "task03-second-run.png",
+      "task": 3,
+      "title": "Second deployment recap",
+      "source": "reports/final_second_run.txt",
+      "command": "tail -n 34 \"$project/reports/final_second_run.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:52.750311+00:00",
+      "source_sha256": "acbee015422bed4d18ef2f4e9b33858e68c49906835cb07b4eaa504d09b83c22",
+      "image_sha256": "6621ad8bb8041a240778f4245ef5a462963b8beb5039ae7642987e0ee5c0ba00"
+    },
+    {
+      "file": "task03-container.png",
+      "task": 3,
+      "title": "Saved running container state",
+      "source": "reports/docker_ps.txt",
+      "command": "cat \"$project/reports/docker_ps.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:53.358843+00:00",
+      "source_sha256": "75144f7e125e339220b220ffbc942b1898543f389d33f2411d44c2238cb1c4d5",
+      "image_sha256": "d84f52d69c4055d1f150e854d6194f3059537dc8b526f606d40b93bb35b06de1"
+    },
+    {
+      "file": "task03-logs.png",
+      "task": 3,
+      "title": "Saved timestamped container logs",
+      "source": "reports/docker_logs.txt",
+      "command": "cat \"$project/reports/docker_logs.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:54.006124+00:00",
+      "source_sha256": "eb444facedcd3ccf36104d187f1465e572c3063ae6e1b9f7b7ef58b13d364e76",
+      "image_sha256": "742b6873c82d187132d2d2fabd7f619d59cab01f0207281d88c8331389107999"
+    },
+    {
+      "file": "task03-inspect.png",
+      "task": 3,
+      "title": "Selected actual Docker inspect fields",
+      "source": "reports/docker_inspect.json",
+      "command": "jq -c \".[0] | {Name, User:.Config.User, Running:.State.Running, Health:.State.Health.Status, Ports:.HostConfig.PortBindings, Restart:.HostConfig.RestartPolicy, Mounts:[.Mounts[]|{Type,Name,Destination,RW}]}\" \"$project/reports/docker_inspect.json\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:54.614669+00:00",
+      "source_sha256": "7079d76fafecb2be55066f4c904220408ac5d29b6fd24278de46ec4fd41fd318",
+      "image_sha256": "09b789e6d0ff3906faa3938580cb5c55fb25f2accad618e2178dbd969c66ec14"
+    },
+    {
+      "file": "task03-volume.png",
+      "task": 3,
+      "title": "Saved named-volume inspection",
+      "source": "reports/volume.txt",
+      "command": "cat \"$project/reports/volume.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:55.220245+00:00",
+      "source_sha256": "3c4be494e042f6bdaef67e673a7494758d10ba7c4eaa25bb5c8a92a93e5afe14",
+      "image_sha256": "876dcd339a40bf7438914969c7b799f53ee2753bb284e3cdf6c1b4541a58be7c"
+    },
+    {
+      "file": "task03-curl.png",
+      "task": 3,
+      "title": "Live host HTTP verification",
+      "source": "reports/curl.txt",
+      "command": "curl --fail --show-error -I http://127.0.0.1:8080/",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:55.828421+00:00",
+      "source_sha256": "8460b51aa231dc684b8dce900a3e04c3834961c411817bd028c5b9bb9b4421a1",
+      "image_sha256": "6500a71139ae348cf5d7ff194cdb6becf0dc33fa26d9c4f0ac75a8277d284b2d"
+    },
+    {
+      "file": "task03-permissions.png",
+      "task": 3,
+      "title": "Saved managed-file permissions",
+      "source": "reports/permissions.txt",
+      "command": "cat \"$project/reports/permissions.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:56.437617+00:00",
+      "source_sha256": "49bf44b1edabb1e8cc46448a9f40e0d990263d06e8dc4318e7c12711f118c92c",
+      "image_sha256": "201225fe9dea29600ff0552e375fc3dc1e89f8cd45ccecdaaf9963168b668023"
+    },
+    {
+      "file": "task04-readme.png",
+      "task": 4,
+      "title": "README portfolio card and AI statement",
+      "source": "README.md",
+      "command": "sed -n \"10,31p\" \"$project/README.md\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:57.054310+00:00",
+      "source_sha256": "3105ac890e8b1f272b551cc64048a449a643423047f4a461ea5b8234db778d1b",
+      "image_sha256": "b35f18affbd327a3aa2f22340d3ce186fab4f6f51f69e4b45d3c770466259b27"
+    },
+    {
+      "file": "task04-rollback.png",
+      "task": 4,
+      "title": "Rollback instructions",
+      "source": "README.md",
+      "command": "awk \"/^## Rollback and restoration/{show=1} /^## Reboot verification/{show=0} show\" \"$project/README.md\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:57.672387+00:00",
+      "source_sha256": "3105ac890e8b1f272b551cc64048a449a643423047f4a461ea5b8234db778d1b",
+      "image_sha256": "9312269deae3a97035df61b4b37f0d25b75921390d7d709273049266d8ee11cd"
+    },
+    {
+      "file": "task05-git-history.png",
+      "task": 5,
+      "title": "Recorded Git history",
+      "source": "reports/git_history.txt",
+      "command": "cat \"$project/reports/git_history.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:58.283870+00:00",
+      "source_sha256": "2b71c804d72828e727ff274223ecc0e0d108fe76d549e1b131db24ab90a871cf",
+      "image_sha256": "b7963f0136663e2b499f5dd4a3da0aa49d9e2593c74a0205e693e958a0334f56"
+    },
+    {
+      "file": "task06-daemon-restart.png",
+      "task": 6,
+      "title": "Saved daemon restart verification",
+      "source": "reports/daemon_restart.txt",
+      "command": "cat \"$project/reports/daemon_restart.txt\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:41:58.899576+00:00",
+      "source_sha256": "5044f41b899139fe16e2867d72d82c2893a9a92b9a0a92ab9bfe2f371c6377a0",
+      "image_sha256": "e2835f1643c013b5a6b3b1c123c4693a5a20acc0f61424169a3d4dc330bb0d04"
+    },
+    {
+      "file": "task05-final-report.png",
+      "task": 5,
+      "title": "Final report and production standards",
+      "source": "final-evidence-report.md",
+      "command": "head -n 35 \"$project/final-evidence-report.md\"",
+      "exit_status": 0,
+      "hostname": "cvnp1601-lab",
+      "user": "sindini",
+      "captured_at": "2026-12-07T17:42:00.187243+00:00",
+      "source_sha256": "62133c50ac766e034e3fee53aca433af834590db5c1eada7a58c59364a5c17cb",
+      "image_sha256": "2de530be96676a45ffaeddb68a3de89a98a1219d78897ab19b9cd1c1100bcbc7"
+    }
+  ]
+}

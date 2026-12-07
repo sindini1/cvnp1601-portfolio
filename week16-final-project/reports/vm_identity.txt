@@ -1,0 +1,8 @@
+Hostname: cvnp1601-lab
+User: sindini
+UTC: 2026-12-07T17:41:43.043553+00:00
+uid=1002(sindini) gid=1002(sindini) groups=1002(sindini)
+cvnp1601-lab
+Linux 7.0.0-1018-aws
+amazon
+93b23489-6fd6-4efe-b3bf-3e4aaf755107

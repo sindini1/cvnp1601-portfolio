@@ -1,14 +1,14 @@
-Hostname: runnervmdxvd2
-UTC: 2026-12-07T16:28:06Z
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T17:41:19Z
 Command: git log -8 --oneline 
 
+e350031 Run VM terminal capture from the ordinary account's accessible home directory
+3e621b9 Run Week 16 on a named Ubuntu lab VM and capture actual terminal screenshots
+f873444 Remove image headings and keep evidence sources in the main README [skip ci]
+2a01586 Use one Week 16 README and match Windows Terminal evidence styling [skip ci]
+f9498d1 Refine Week 16 first-person handoff and add dark evidence views [skip ci]
+22bf40d Record Week 16 deployment and verification evidence [skip ci]
 90b8e09 Build Week 16 Docker Ansible deployment and operations handoff
 bcd2f21 Create Week 16 final deployment project structure
-729b35d Week 15: add README, collect-evidence.sh, evidence-report
-76f88ab Week 15: add reports, diagnosis, README, tech-lead note, narrative, evidence
-d187909 Add Week 15 Ansible repeatable nginx setup packet
-a0aa3b0 Add Week 14 portfolio card to root README and mark evidence-report FOUND
-d2c3d06 Week 14: update evidence-report to include Task 1-4 screenshots as FOUND
-5ce7737 Add files via upload
 
 Exit status: 0

@@ -1,37 +1,9 @@
-Hostname: runnervmdxvd2
-UTC: 2026-12-07T16:28:06Z
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T17:41:19Z
 Command: git diff --stat HEAD~1..HEAD 
 
- .github/workflows/week16-verify.yml                | 101 +++++++++
- README.md                                          |   7 +
- week16-final-project/README.md                     | 232 ++++++++++++++++++++-
- week16-final-project/ansible.cfg                   |   5 +
- week16-final-project/collect-evidence.sh           |  38 ++++
- week16-final-project/evidence-report.txt           |  54 +++++
- week16-final-project/files/default.conf            |  21 ++
- week16-final-project/files/index.html              |  33 +++
- week16-final-project/final-evidence-report.md      | 183 ++++++++++++++++
- week16-final-project/reports/git_diff.txt          |  35 ++++
- week16-final-project/reports/git_history.txt       |  14 ++
- week16-final-project/reports/initial_commit.txt    |  13 ++
- week16-final-project/reports/initial_structure.txt |  11 +
- week16-final-project/reports/local_environment.txt |  30 +++
- week16-final-project/reports/local_inventory.txt   |  30 +++
- week16-final-project/reports/local_ping.txt        |  12 ++
- .../reports/local_syntax_check.txt                 |  10 +
- week16-final-project/requirements.txt              |   1 +
- week16-final-project/requirements.yml              |   4 +
- week16-final-project/scripts/assert-runtime.py     |  19 ++
- week16-final-project/scripts/capture.sh            |  17 ++
- week16-final-project/scripts/render-report.py      | 212 +++++++++++++++++++
- week16-final-project/scripts/rollback.sh           |  18 ++
- week16-final-project/scripts/run-project.sh        |  27 +++
- week16-final-project/scripts/verify-runtime.sh     |  25 +++
- week16-final-project/site.yml                      | 218 ++++++++++++++++++-
- week16-final-project/tech-lead-note.md             |  23 ++
- week16-final-project/troubleshooting-narrative.md  |  52 +++++
- week16-final-project/vars.yml                      |   8 +
- week16-final-project/week16-diagnosis.md           | 120 +++++++++++
- 30 files changed, 1570 insertions(+), 3 deletions(-)
+ .github/workflows/week16-verify.yml      | 9 +++++++--
+ week16-final-project/collect-evidence.sh | 1 +
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
 Exit status: 0
