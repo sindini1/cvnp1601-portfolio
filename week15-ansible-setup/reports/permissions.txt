@@ -1,5 +1,5 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T18:45:53Z
+UTC: 2026-12-07T19:51:43Z
 Command: bash -c $'\n    set -euo pipefail\n    stat -c "%U:%G %a %n" /var/www/html /var/www/html/index.html\n    sha256sum files/index.html /var/www/html/index.html\n    cmp files/index.html /var/www/html/index.html\n    sudo -u www-data test -r /var/www/html/index.html\n    if sudo -u www-data test -w /var/www/html/index.html; then exit 1; fi\n    printf "PASS: nginx can read the managed page and cannot rewrite it.\\n"\n' 
 
 root:root 755 /var/www/html

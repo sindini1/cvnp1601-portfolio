@@ -1,5 +1,5 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T18:45:53Z
+UTC: 2026-12-07T19:51:43Z
 Command: python3 scripts/verify-evidence.py --runtime-only 
 
 Deployment verification: PASS (two runs, independent service/HTTP/content/permission checks)
