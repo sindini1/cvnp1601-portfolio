@@ -1,5 +1,5 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:40:43Z
+UTC: 2026-12-07T17:59:09Z
 Command: ansible-inventory -i inventory.ini --list 
 
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.

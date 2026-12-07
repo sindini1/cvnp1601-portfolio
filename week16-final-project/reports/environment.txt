@@ -1,10 +1,10 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:40:43Z
+UTC: 2026-12-07T17:59:09Z
 Command: bash -c id\;\ hostname\;\ date\ -u\ +%FT%TZ\;\ cat\ /etc/os-release\;\ cat\ /proc/sys/kernel/random/boot_id\;\ ansible\ --version 
 
-uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),116(docker),999(systemd-journal)
+uid=1001(runner) gid=1001(runner) groups=1001(runner),4(adm),100(users),117(docker),999(systemd-journal)
 cvnp1601-lab
-2026-12-07T17:40:43Z
+2026-12-07T17:59:09Z
 PRETTY_NAME="Ubuntu 24.04.5 LTS"
 NAME="Ubuntu"
 VERSION_ID="24.04"
@@ -18,7 +18,7 @@ BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
 PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
 UBUNTU_CODENAME=noble
 LOGO=ubuntu-logo
-93b23489-6fd6-4efe-b3bf-3e4aaf755107
+31c2a646-0407-41b9-b08e-3867c30fb04f
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
   from cryptography.hazmat.primitives.asymmetric.dsa import (
 ansible [core 2.19.4]

@@ -1,0 +1,11 @@
+[
+    {
+        "CreatedAt": "2026-12-07T17:59:27Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/final-web-data/_data",
+        "Name": "final-web-data",
+        "Options": {},
+        "Scope": "local"
+    }
+]

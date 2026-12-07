@@ -1,9 +1,9 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:41:19Z
+UTC: 2026-12-07T17:59:52Z
 Command: git diff --stat HEAD~1..HEAD 
 
- .github/workflows/week16-verify.yml      | 9 +++++++--
- week16-final-project/collect-evidence.sh | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ .github/workflows/week16-verify.yml |  1 +
+ week16-final-project/README.md      | 46 ++++++++++++++++++-------------------
+ 2 files changed, 24 insertions(+), 23 deletions(-)
 
 Exit status: 0

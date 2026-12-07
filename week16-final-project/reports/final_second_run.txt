@@ -1,5 +1,5 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:41:10Z
+UTC: 2026-12-07T17:59:39Z
 Command: ansible-playbook -i inventory.ini site.yml 
 
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
@@ -76,7 +76,7 @@ ok: [localhost] => (item=/opt/cvnp1601-final/default.conf) => {
         },
         "item": "/opt/cvnp1601-final/default.conf",
         "stat": {
-            "atime": 1796665259.4576,
+            "atime": 1796666368.7963452,
             "attr_flags": "e",
             "attributes": [
                 "extents"
@@ -85,14 +85,14 @@ ok: [localhost] => (item=/opt/cvnp1601-final/default.conf) => {
             "blocks": 8,
             "charset": "us-ascii",
             "checksum": "5e7e1ea27be07af3486d18ecb9583d0a1cdfe5cc",
-            "ctime": 1796665257.843587,
-            "dev": 64512,
+            "ctime": 1796666367.3693244,
+            "dev": 66305,
             "device_type": 0,
             "executable": false,
             "exists": true,
             "gid": 0,
             "gr_name": "root",
-            "inode": 4983029,
+            "inode": 4732456,
             "isblk": false,
             "ischr": false,
             "isdir": false,
@@ -104,7 +104,7 @@ ok: [localhost] => (item=/opt/cvnp1601-final/default.conf) => {
             "isuid": false,
             "mimetype": "text/plain",
             "mode": "0644",
-            "mtime": 1796665257.6018484,
+            "mtime": 1796666367.1566567,
             "nlink": 1,
             "path": "/opt/cvnp1601-final/default.conf",
             "pw_name": "root",
@@ -114,7 +114,7 @@ ok: [localhost] => (item=/opt/cvnp1601-final/default.conf) => {
             "rusr": true,
             "size": 446,
             "uid": 0,
-            "version": "462303768",
+            "version": "1713580264",
             "wgrp": false,
             "woth": false,
             "writeable": true,
@@ -145,7 +145,7 @@ ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html
         },
         "item": "/var/lib/docker/volumes/final-web-data/_data/index.html",
         "stat": {
-            "atime": 1796665259.783603,
+            "atime": 1796666369.063349,
             "attr_flags": "e",
             "attributes": [
                 "extents"
@@ -154,14 +154,14 @@ ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html
             "blocks": 8,
             "charset": "us-ascii",
             "checksum": "d062afd4a58fecee44f37fd10b7bdd1572b457a7",
-            "ctime": 1796665259.2625985,
-            "dev": 64512,
+            "ctime": 1796666368.6183426,
+            "dev": 66305,
             "device_type": 0,
             "executable": false,
             "exists": true,
             "gid": 0,
             "gr_name": "root",
-            "inode": 4983037,
+            "inode": 4732464,
             "isblk": false,
             "ischr": false,
             "isdir": false,
@@ -173,7 +173,7 @@ ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html
             "isuid": false,
             "mimetype": "text/html",
             "mode": "0644",
-            "mtime": 1796665259.1088853,
+            "mtime": 1796666368.483647,
             "nlink": 1,
             "path": "/var/lib/docker/volumes/final-web-data/_data/index.html",
             "pw_name": "root",
@@ -183,7 +183,7 @@ ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html
             "rusr": true,
             "size": 1448,
             "uid": 0,
-            "version": "2671348440",
+            "version": "976592735",
             "wgrp": false,
             "woth": false,
             "writeable": true,
