@@ -169,7 +169,7 @@ root would also grant much broader access than this assignment needs.
 
 For the unattended demonstration, the administrator installs a reviewed copy of
 this exact playbook, localhost inventory, page, config, and controller into
-root-owned `/opt/cvnp1601-week15/`. A no-argument wrapper clears the environment
+root-owned `/var/lib/cvnp1601-week15/approved/`. A no-argument wrapper clears the environment
 and runs only that fixed copy. A dedicated `ansible-web` account may invoke only
 that wrapper, without extra variables, alternate inventory, or a root shell.
 

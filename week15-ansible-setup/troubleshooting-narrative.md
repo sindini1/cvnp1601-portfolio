@@ -2,47 +2,52 @@
 
 ## 1. What went wrong or could have gone wrong?
 
-The failure I analyzed was the assignment's supplied `Missing sudo password`
-transcript. Ping and fact gathering succeeded, but the later package task lacked
-sudo authentication. I kept that supplied scenario separate from my successful
-cloud deployment evidence. I also found that a simple apt/service sudoers command
-list would not authorize Ansible's temporary Python modules.
+My first fresh-VM run passed the nginx deployment and second-run idempotency
+checks, but the additional privilege-boundary test stopped with `FAIL: writable
+/opt`. The hosted VM permitted the dedicated account to write that parent path.
+A root-owned approved project inside a writable parent could still be replaced,
+so successful deployment alone was not enough. The assignment's separate
+`Missing sudo password` transcript remains analyzed in week15-diagnosis.md.
 
 ## 2. What evidence did I check first?
 
-I read the exact failing task, error, and recap before accepting the teammate's
-YAML theory. `unreachable=0` showed the host was reachable, while `failed=1`
-identified a task failure. I compared this with the scoped inventory, successful
-syntax check, and actual command reports instead of assuming ping tested sudo.
+I compared both actual play recaps, the HTTP 200 response, and the failing
+permissions report before changing anything. The failing workflow step identified
+a writable parent directory, not a YAML error or failed nginx task. The failed
+workflow preserves the original reports as an artifact, so the reason for the
+change is reviewable.
 
 ## 3. What did I try?
 
-I checked the become settings and documented `--ask-become-pass` for an authorized
-interactive run. For unattended execution, I replaced the ineffective direct
-command allowlist with a protected approved-project wrapper. I also made check
-mode explain its fresh-host limits and gave apt a cache-validity window before
-collecting the real first and second runs.
+I moved the approved source and controller into a root-owned private directory
+under `/var/lib/cvnp1601-week15/approved/` and placed the fixed wrapper under
+`/usr/sbin/`. I retained the no-argument sudoers rule, cleared environment, and
+fixed localhost inventory. I checked the entire relevant parent path rather
+than dropping the test or granting the account broader access.
 
 ## 4. What fixed it, or what would I try next?
 
-Providing the existing administrator's become password addresses the supplied
-authentication error without expanding that account's rights. The unattended
-alternative runs only a reviewed root-owned playbook with fixed local inventory
-and no caller arguments or inherited environment. If a run still failed, I would
-preserve its exact error and inspect target-side sudo policy before editing tasks.
+The correction uses protected parent directories as well as protected files.
+The account can request the reviewed deployment but cannot replace its code,
+controller, or entry point. For the supplied missing-password scenario, an
+existing authorized administrator can use `--ask-become-pass` interactively;
+the separate approved entry point provides the unattended alternative.
 
 ## 5. How did I verify the result?
 
-I compared both saved recaps and required the second to report `changed=0`,
-`unreachable=0`, and `failed=0`. Systemctl, HTTP 200, returned page content, and
-matching source/deployed hashes independently verify nginx. The approved-runner
-report and target-side policy, permission, and five denial tests verify that
-unattended access works while unrelated commands remain blocked.
+I reran the workflow on a fresh VM and required successful first and second
+recaps, with `changed=0 unreachable=0 failed=0` on the second. Systemctl, HTTP,
+returned page content, matching hashes, and file modes independently check nginx.
+The target-side sudo listing, write tests, successful approved run, and five
+rejected alternatives check the privilege boundary. The screenshot manifest
+then verifies the actual source files and captured image hashes.
 
 ## 6. What was the security or reliability impact?
 
-A scoped inventory reduces accidental target selection, but it does not restrict
-an account that can edit root-executed code. Protecting the approved project and
-its dependencies closes that gap. Root-owned readable web content also prevents
-the web process from rewriting its page. Preserved command output and repeated
-runs make the handoff explainable and verifiable.
+A root-owned file is insufficient protection if its caller can replace a parent
+directory. Checking that boundary prevented the unsafe layout from being accepted
+as complete. The final layout limits the dedicated account to the fixed reviewed
+deployment, while root-owned web content prevents nginx from rewriting its page.
+Saved reports and repeat runs make those claims independently reviewable.
+
+Original failed validation: [Week 15 run 1](https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47892337285).

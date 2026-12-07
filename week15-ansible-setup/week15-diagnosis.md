@@ -46,12 +46,12 @@ sudo bash scripts/configure-approved-runner.sh --fresh-lab
 ```
 
 That installs an approved playbook, fixed localhost inventory, copied page,
-config, and controller under root-owned `/opt/cvnp1601-week15/`. It creates a
+config, and controller under root-owned `/var/lib/cvnp1601-week15/approved/`. It creates a
 separate, password-locked `ansible-web` account with no administrator-group
 membership and validates this root-owned mode-0440 sudoers drop-in:
 
 ```sudoers
-ansible-web ALL=(root) NOPASSWD: NOSETENV: /usr/local/sbin/week15-approved-deploy ""
+ansible-web ALL=(root) NOPASSWD: NOSETENV: /usr/sbin/week15-approved-deploy ""
 ```
 
 The final `""` permits no command arguments. The wrapper also rejects arguments,
