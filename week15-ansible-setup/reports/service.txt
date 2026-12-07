@@ -1,0 +1,8 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:53Z
+Command: bash -c set\ -e\;\ systemctl\ is-active\ nginx\;\ systemctl\ is-enabled\ nginx 
+
+active
+enabled
+
+Exit status: 0

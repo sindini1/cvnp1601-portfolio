@@ -1,0 +1,33 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:40Z
+Command: tree -L 2 --noreport -I screenshots\|__pycache__ . 
+
+.
+├── README.md
+├── ansible.cfg
+├── collect-evidence.sh
+├── evidence-report.txt
+├── files
+│   └── index.html
+├── inventory.ini
+├── reports
+│   ├── environment.txt
+│   ├── first_run.txt
+│   ├── project-tree.txt
+│   └── second_run.txt
+├── requirements-controller.txt
+├── requirements.txt
+├── scripts
+│   ├── capture-vm-terminal.py
+│   ├── capture.sh
+│   ├── configure-approved-runner.sh
+│   ├── run-project.sh
+│   ├── verify-evidence.py
+│   ├── verify-privileges.sh
+│   └── verify-runtime.sh
+├── site.yml
+├── tech-lead-note.md
+├── troubleshooting-narrative.md
+└── week15-diagnosis.md
+
+Exit status: 0

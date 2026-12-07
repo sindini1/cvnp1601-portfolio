@@ -1,0 +1,23 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:53Z
+Command: curl --fail --silent --show-error http://127.0.0.1/ 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CVNP1601 Week 15 — Ansible Web Server</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+    h1 { color: #2563eb; }
+    .meta { color: #6b7280; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Ansible-managed web server</h1>
+  <p>This page was placed by the Week 15 site.yml playbook using the copy module.</p>
+  <p class="meta">CVNP1601 · Infrastructure as Code · Host group: web</p>
+</body>
+</html>
+
+Exit status: 0

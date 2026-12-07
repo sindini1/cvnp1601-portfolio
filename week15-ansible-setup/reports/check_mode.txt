@@ -1,0 +1,34 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:42Z
+Command: ansible-playbook -i inventory.ini site.yml --check 
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Configure nginx web server] **********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install nginx package] ***************************************************
+ok: [localhost]
+
+TASK [Ensure web root directory exists] ****************************************
+ok: [localhost]
+
+TASK [Deploy index.html web content] *******************************************
+skipping: [localhost]
+
+TASK [Ensure nginx service is started and enabled] *****************************
+skipping: [localhost]
+
+TASK [Explain the fresh-host check-mode boundary] ******************************
+ok: [localhost] => {
+    "msg": "Check mode predicts package and directory work. Content copy and service startup are deferred until the real apply prepares a fresh host. The real runs and independent HTTP checks prove the deployed result."
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+
+
+Exit status: 0

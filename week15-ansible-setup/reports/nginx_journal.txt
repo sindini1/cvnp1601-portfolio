@@ -1,0 +1,8 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:53Z
+Command: sudo journalctl -u nginx --no-pager -n 20 
+
+Dec 07 18:45:49 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 07 18:45:49 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+
+Exit status: 0

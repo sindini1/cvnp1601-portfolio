@@ -1,0 +1,7 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:53Z
+Command: dpkg-query -W -f=\$\{Package\}\ \$\{Version\}\ \$\{Status\}\\n nginx 
+
+nginx 1.24.0-2ubuntu7.21 install ok installed
+
+Exit status: 0

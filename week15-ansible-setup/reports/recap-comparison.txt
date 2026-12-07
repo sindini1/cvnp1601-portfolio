@@ -1,0 +1,2 @@
+FIRST RUN                                                 SECOND RUN
+localhost: ok=5 changed=2 unreachable=0 failed=0          localhost: ok=5 changed=0 unreachable=0 failed=0

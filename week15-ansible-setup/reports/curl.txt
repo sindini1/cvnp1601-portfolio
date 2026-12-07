@@ -1,0 +1,16 @@
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:45:53Z
+Command: curl --fail --silent --show-error --head http://127.0.0.1/ 
+
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 07 Dec 2026 18:45:53 GMT
+Content-Type: text/html
+Content-Length: 569
+Last-Modified: Mon, 07 Dec 2026 18:45:48 GMT
+Connection: keep-alive
+ETag: "6b16fedc-239"
+Accept-Ranges: bytes
+
+
+Exit status: 0

@@ -1,16 +1,52 @@
 CVNP1601 Week 15 evidence report
-Ran: Sat Dec  5 20:08:28 UTC 2026
+Hostname: cvnp1601-lab
+UTC: 2026-12-07T18:46:19Z
 
-FOUND  inventory.ini
-FOUND  site.yml
-FOUND  files/index.html
-FOUND  reports/first_run.txt
-FOUND  reports/second_run.txt
-FOUND  week15-diagnosis.md
-FOUND  tech-lead-note.md
-FOUND  troubleshooting-narrative.md
-FOUND  README.md
-MISSING  README.md (repo root)
-MISSING  live capture screenshots or text dumps (recommended)
+FOUND    inventory.ini
+FOUND    ansible.cfg
+FOUND    site.yml
+FOUND    files/index.html
+FOUND    README.md
+FOUND    week15-diagnosis.md
+FOUND    tech-lead-note.md
+FOUND    troubleshooting-narrative.md
+FOUND    requirements.txt
+FOUND    requirements-controller.txt
+FOUND    collect-evidence.sh
+FOUND    scripts/capture.sh
+FOUND    scripts/run-project.sh
+FOUND    scripts/verify-runtime.sh
+FOUND    scripts/configure-approved-runner.sh
+FOUND    scripts/verify-privileges.sh
+FOUND    scripts/verify-evidence.py
+FOUND    scripts/capture-vm-terminal.py
+FOUND    reports/environment.txt
+FOUND    reports/project-tree.txt
+FOUND    reports/inventory.txt
+FOUND    reports/ping.txt
+FOUND    reports/syntax_check.txt
+FOUND    reports/check_mode.txt
+FOUND    reports/first_run.txt
+FOUND    reports/second_run.txt
+FOUND    reports/recap-comparison.txt
+FOUND    reports/service.txt
+FOUND    reports/package.txt
+FOUND    reports/curl.txt
+FOUND    reports/page.txt
+FOUND    reports/network_before.txt
+FOUND    reports/network_after.txt
+FOUND    reports/permissions.txt
+FOUND    reports/nginx_journal.txt
+FOUND    reports/runtime_assertions.txt
+FOUND    reports/git_history.txt
+FOUND    reports/git_diff.txt
+FOUND    reports/vm_identity.txt
+FOUND    reports/approved_run.txt
+FOUND    reports/privilege_scope.txt
+FOUND    screenshots/manifest.json
+FOUND    ../.github/workflows/week15-verify.yml
 
-Done.
+Missing required files: 0
+Deployment verification: PASS (two runs, independent service/HTTP/content/permission checks)
+Unattended privilege boundary: PASS (fixed approved run and five denied alternatives)
+Native VM terminal screenshots: PASS (23 real display captures, identity and hashes verified)
