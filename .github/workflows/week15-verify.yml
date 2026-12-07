@@ -1,0 +1,118 @@
+name: Week 15 - Deploy and collect evidence
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'week15-ansible-setup/README.md'
+      - 'week15-ansible-setup/inventory.ini'
+      - 'week15-ansible-setup/site.yml'
+      - 'week15-ansible-setup/ansible.cfg'
+      - 'week15-ansible-setup/requirements*.txt'
+      - 'week15-ansible-setup/files/**'
+      - 'week15-ansible-setup/scripts/**'
+      - 'week15-ansible-setup/collect-evidence.sh'
+      - 'week15-ansible-setup/week15-diagnosis.md'
+      - 'week15-ansible-setup/tech-lead-note.md'
+      - 'week15-ansible-setup/troubleshooting-narrative.md'
+      - '.github/workflows/week15-verify.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: week15-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository and meaningful history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up the Ansible controller Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Configure the real VM and ordinary screenshot account
+        run: |
+          set -Eeuo pipefail
+          sudo hostnamectl set-hostname cvnp1601-lab
+          printf '127.0.1.1 cvnp1601-lab\n' | sudo tee -a /etc/hosts >/dev/null
+          sudo useradd --create-home --shell /bin/bash sindini
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xterm imagemagick fonts-liberation x11-utils tree python3-venv
+          hostname
+          id sindini
+          systemd-detect-virt --vm
+
+      - name: Install the pinned controller and screenshot dependencies
+        working-directory: week15-ansible-setup
+        run: python -m pip install -r requirements.txt
+
+      - name: Check scope, syntax, dry run, apply, rerun, and verify independently
+        working-directory: week15-ansible-setup
+        run: bash scripts/run-project.sh
+
+      - name: Install the protected approved deployment on this fresh lab VM
+        working-directory: week15-ansible-setup
+        run: sudo bash scripts/configure-approved-runner.sh --fresh-lab
+
+      - name: Verify unattended access and target-side denials
+        working-directory: week15-ansible-setup
+        run: bash scripts/verify-privileges.sh
+
+      - name: Capture real terminal screenshots as the ordinary account
+        working-directory: week15-ansible-setup
+        run: |
+          set -Eeuo pipefail
+          capture_root=/home/sindini/cvnp1601-portfolio
+          sudo -u sindini -H bash -c '
+            set -euo pipefail
+            cd "$HOME"
+            git clone --no-checkout "$1" "$2"
+            git -C "$2" checkout --detach "$3"
+          ' _ "https://github.com/${GITHUB_REPOSITORY}.git" "$capture_root" "$GITHUB_SHA"
+          sudo rsync -a --chown=sindini:sindini reports/ "$capture_root/week15-ansible-setup/reports/"
+          result=0
+          sudo -u sindini -H env \
+            PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            GITHUB_ACTIONS=true GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_RUN_ID="$GITHUB_RUN_ID" \
+            bash -c 'cd "$HOME"; exec "$@"' _ \
+            python "$capture_root/week15-ansible-setup/scripts/capture-vm-terminal.py" || result=$?
+          sudo rsync -a --chown="$(id -un):$(id -gn)" "$capture_root/week15-ansible-setup/reports/" reports/
+          sudo rsync -a --delete --chown="$(id -un):$(id -gn)" "$capture_root/week15-ansible-setup/screenshots/" screenshots/
+          exit "$result"
+
+      - name: Audit every required file, runtime result, and screenshot hash
+        if: always()
+        working-directory: week15-ansible-setup
+        run: bash collect-evidence.sh
+
+      - name: Preserve evidence even when a preceding step failed
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: week15-deployment-evidence
+          path: |
+            week15-ansible-setup/reports/
+            week15-ansible-setup/screenshots/
+            week15-ansible-setup/evidence-report.txt
+          retention-days: 30
+
+      - name: Commit only verified Week 15 evidence
+        if: success()
+        working-directory: week15-ansible-setup
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports screenshots evidence-report.txt
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record Week 15 deployment and verification evidence [skip ci]'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

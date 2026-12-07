@@ -1,7 +1,18 @@
 # Technical Lead Note
 
-Week 15 converts the manual nginx setup notes into a single Ansible playbook that targets only the [web] inventory group. The play installs the nginx package with the apt module (state: present), ensures the web root exists, copies a simple index.html into /var/www/html, sets ownership to www-data, and makes sure the nginx service is both started and enabled. become is set at the play level because package and service tasks need root.
+I converted the nginx setup into a playbook scoped to the `[web]` inventory group.
+The recorded cloud run targets localhost explicitly, so it does not silently
+include other hosts or claim a separate SSH connection. The apt module requests
+nginx with `state: present`; file and copy modules create readable, root-owned
+web content; and the service module starts nginx and enables it for boot.
 
-Verification was done three ways: ansible-playbook --syntax-check, a check-mode dry run, then a real first run captured in reports/first_run.txt. Independent checks with systemctl is-active nginx and curl against localhost confirmed the service was up and serving the page. A second run of the same playbook produced changed=0 in reports/second_run.txt, proving the modules inspect state and leave an already-correct system alone.
+I saved the inventory, ping, syntax check, and check-mode output before applying.
+Check mode explains why content and service operations wait for a real apply on
+a fresh host. The first real run makes the required changes, while the second
+must show `changed=0` with no failures. Independent systemctl, curl, file-hash,
+and permission checks verify the deployed result rather than trusting the recap.
 
-Rollback is the reverse of the playbook actions: stop and disable the service, remove the package if desired, and delete the custom index.html. Exact cleanup commands are listed in the README. The inventory is deliberately scoped so the play never touches hosts outside the [web] group.
+The README preserves journal and page evidence before stopping nginx and gives
+the exact playbook command to restore it. My diagnosis also separates ordinary
+sudo authentication from unattended access: a dedicated account can run only a
+root-owned approved deployment, and target-side tests reject unrelated commands.

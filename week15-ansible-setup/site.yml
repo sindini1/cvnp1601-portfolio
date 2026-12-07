@@ -12,25 +12,39 @@
         name: nginx
         state: present
         update_cache: true
+        cache_valid_time: 3600
 
     - name: Ensure web root directory exists
       ansible.builtin.file:
         path: /var/www/html
         state: directory
-        owner: www-data
-        group: www-data
+        # nginx can read the content without being able to rewrite it.
+        owner: root
+        group: root
         mode: "0755"
 
-    - name: Deploy index.html web content
-      ansible.builtin.copy:
-        src: files/index.html
-        dest: /var/www/html/index.html
-        owner: www-data
-        group: www-data
-        mode: "0644"
+    # Check mode does not actually install nginx or create its directories.
+    - name: Apply content and service after host preparation
+      when: not ansible_check_mode
+      block:
+        - name: Deploy index.html web content
+          ansible.builtin.copy:
+            src: files/index.html
+            dest: /var/www/html/index.html
+            owner: root
+            group: root
+            mode: "0644"
 
-    - name: Ensure nginx service is started and enabled
-      ansible.builtin.service:
-        name: nginx
-        state: started
-        enabled: true
+        - name: Ensure nginx service is started and enabled
+          ansible.builtin.service:
+            name: nginx
+            state: started
+            enabled: true
+
+    - name: Explain the fresh-host check-mode boundary
+      ansible.builtin.debug:
+        msg: >-
+          Check mode predicts package and directory work. Content copy and service
+          startup are deferred until the real apply prepares a fresh host.
+          The real runs and independent HTTP checks prove the deployed result.
+      when: ansible_check_mode
