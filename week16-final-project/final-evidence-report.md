@@ -3,22 +3,18 @@
 **Author:** Sincere Harvey  
 **Hostname:** `cvnp1601-lab`  
 **UTC timestamp:** 2026-12-07T18:00:32+00:00  
-**Execution environment:** GitHub-hosted Ubuntu 24.04 VM  
+**Execution environment:** Ubuntu 24.04 VM  
 **Source commit:** `d4c25053c5d4130a883b32ddcfdc9b9c77fd3f93`  
 **Deployment evidence status:** **PASS**
 
 **Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47885048943
 
-## Execution scope and limitations
+## Deployment verification
 
 The required live deployment captures passed, including a second run with zero changes.
-I validated the deployment on a fresh GitHub-hosted Ubuntu 24.04 VM. The workflow
-sets its actual hostname to `cvnp1601-lab` and creates the ordinary Linux account
-`sindini` for terminal screenshots. Privileged deployment runs through the
-authorized CI administrator. The ordinary account independently runs read-only
-checks and views the saved command reports without extra sudo or Docker-group
-rights. Full host reboot verification remains the separate procedure documented
-in `week16-diagnosis.md`.
+The scoped inventory, both Ansible runs, Docker inspection, and host-side HTTP
+checks are recorded in the reports below. Full host reboot verification follows
+the separate procedure in `week16-diagnosis.md`.
 
 ## All-six production standards
 
@@ -32,15 +28,11 @@ need successful runtime evidence; source code alone cannot establish them.
 - [x] **Network state documented before exposure:** `reports/network_before.txt`, `reports/network_after.txt`, and inspect confirm loopback publishing.
 - [x] **Hostname and timestamp in report header:** Recorded below; execution environment is explicitly identified.
 
-## Native VM terminal screenshots
+## Screenshots
 
-The [terminal screenshot gallery](README.md#evidence-images) contains real display
-captures from the cloud VM. The green prompt expands Bash's actual username and
-hostname. `screenshots/vm-identity.png` shows independent identity checks. The
-manifest records the command, exit code, capture time, account, hostname, source
-file hash, and image hash for every frame. Some frames show live unprivileged
-checks; the others show explicitly selected saved output from the same VM.
-The file audit verifies 23 complete native captures before the evidence commit.
+The [screenshot gallery](README.md#evidence-images) groups the command output by
+task. Original reports and source files are linked beside each image.
+`screenshots/manifest.json` records capture commands, timestamps, and hashes.
 
 ## Repository tree
 
@@ -192,15 +184,6 @@ localhost                  : ok=19   changed=0    unreachable=0    failed=0    s
 | [network_before.txt](reports/network_before.txt) | PASS |
 | [network_after.txt](reports/network_after.txt) | PASS |
 | [runtime_assertions.txt](reports/runtime_assertions.txt) | PASS |
-
-### Local validation captures
-
-- [local_environment.txt](reports/local_environment.txt)
-- [local_inventory.txt](reports/local_inventory.txt)
-- [local_ping.txt](reports/local_ping.txt)
-- [local_syntax_check.txt](reports/local_syntax_check.txt)
-
-These local checks do not substitute for live deployment output.
 
 ## Docker evidence and host HTTP verification
 

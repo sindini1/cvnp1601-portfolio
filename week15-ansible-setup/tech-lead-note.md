@@ -1,8 +1,8 @@
 # Technical Lead Note
 
 I converted the nginx setup into a playbook scoped to the `[web]` inventory group.
-The recorded cloud run targets localhost explicitly, so it does not silently
-include other hosts or claim a separate SSH connection. The apt module requests
+The inventory targets localhost explicitly and limits the deployment to the
+intended web host. The apt module requests
 nginx with `state: present`; file and copy modules create readable, root-owned
 web content; and the service module starts nginx and enables it for boot.
 

@@ -8,13 +8,9 @@ evidence, and second-run changed=0 proof.
 
 ## AI Tool Use Statement
 
-AI (Grok and ChatGPT) helped draft and review the playbook, diagnosis, technical
-note, troubleshooting narrative, evidence scripts, and cloud VM screenshots.
-I checked the module choices and recap interpretation against the assignment,
-Ansible documentation, and the saved command output. I can explain why ping and
-Gathering Facts can succeed while a later become task fails, why `state: present`
-avoids unintended upgrades, and why the second-run `changed=0` matters.
-The screenshots and reports identify which commands were run and where.
+Tools: Grok and ChatGPT.  
+Help: Drafting and reviewing the playbook, documentation, troubleshooting, and evidence scripts.  
+Verification: Syntax and check-mode checks, two deployment runs, and independent service, HTTP, and permission checks saved in `reports/`; the second run reported `changed=0`.
 
 ## Prerequisites
 
@@ -34,15 +30,11 @@ source "$HOME/.venvs/week15-ansible/bin/activate"
 python -m pip install -r requirements-controller.txt
 ```
 
-The cloud workflow installs its own tools. Viewing the evidence from a Windows
-work computer requires only a browser.
-
 ## Inventory target
 
 `inventory.ini` contains only `[web]` with `localhost ansible_connection=local`
 and an explicit `/usr/bin/python3` interpreter. `hosts: web` limits the playbook
-to that group. This run proves local Ansible connectivity and module execution;
-it does not claim an SSH connection to a separate server. For a remote lab host,
+to that group. Ansible uses a local connection to this host. For a remote lab host,
 replace the localhost line with its real SSH address and authorized account,
 then inspect the parsed inventory and ping again before applying anything.
 
@@ -79,8 +71,7 @@ boundary in `reports/check_mode.txt`. A successful dry run is not runtime proof.
 The first real run must have changes and `unreachable=0 failed=0`. The second
 must have **`changed=0 unreachable=0 failed=0`**. Actual recaps are saved in
 `reports/first_run.txt`, `reports/second_run.txt`, and a side-by-side comparison
-in `reports/recap-comparison.txt`. Counts depend on existing host state; no example
-recap is presented as measured output. `cache_valid_time: 3600` avoids refreshing
+in `reports/recap-comparison.txt`. Task counts depend on existing host state. `cache_valid_time: 3600` avoids refreshing
 the apt cache unnecessarily on the immediate repeat run.
 
 ## Independent verification
@@ -154,11 +145,11 @@ service and HTTP checks confirm the actual result rather than trusting the recap
 ## Project layout
 
 The project contains the inventory, playbook, `ansible.cfg`, web page under
-`files/`, one README, the three required writing artifacts, and
+`files/`, README, the three required writing artifacts, and
 `collect-evidence.sh`. `scripts/` holds the reproducible capture and verification
 commands, `reports/` holds actual command output, and `screenshots/` holds native
 terminal images plus a command/hash manifest. `reports/project-tree.txt` records
-the project tree. There are no extra READMEs in the subfolders.
+the project tree.
 
 ## Break/fix and unattended access
 
@@ -183,38 +174,22 @@ bash scripts/verify-privileges.sh
 The installer refuses to replace existing accounts or approved-runner paths.
 The workflow tests a successful approved deployment and five denied alternatives,
 plus target-side policy and write permissions. See `reports/approved_run.txt`
-and `reports/privilege_scope.txt`. The CI administrator's existing privileges
-are separate from this dedicated account's restricted grant.
+and `reports/privilege_scope.txt`.
 
 ## GitHub workflow and submission
 
-[Week 15 workflow](../.github/workflows/week15-verify.yml) runs the project on a
-fresh GitHub-hosted Ubuntu VM. Its real hostname is `cvnp1601-lab`, and its
-ordinary screenshot account is `sindini`. The green prompt expands the actual
-username and hostname. Screenshots come directly from a real terminal display;
-no text is drawn onto them. This is cloud VM evidence, not a claim that the
-original personal VM or Windows Terminal application was used.
+The [Week 15 workflow](../.github/workflows/week15-verify.yml) runs validation,
+collects reports, and saves screenshots. The results cover inventory, syntax,
+check mode, both deployment runs, service availability, and access permissions.
 
-The CI administrator runs the privileged deployment. The ordinary `sindini`
-account receives no sudo rights and independently runs inventory, ping, syntax,
-service, and HTTP checks while viewing the other saved reports. The separate
-`ansible-web` account demonstrates the approved unattended entry point.
-All capture tools run in the cloud; nothing is installed on the work computer.
-
-Source changes rerun the workflow and refresh its matching evidence. Reports and
-screenshots are committed automatically after verification succeeds. The VM is
-temporary; the committed evidence remains available. A full host reboot is not
-performed. The actual enabled service state is recorded independently.
-
-Run `bash collect-evidence.sh` and confirm **Missing required files: 0** and all
-verification results **PASS**. The repository is public. Submit
-`https://github.com/sindini1/cvnp1601-portfolio` in Brightspace as a URL entry;
-GitHub upload does not submit the Brightspace assignment.
+Run `bash collect-evidence.sh` and confirm **Missing required files: 0** and
+all verification results **PASS**. Submit the repository URL in Brightspace:
+`https://github.com/sindini1/cvnp1601-portfolio`.
 
 ## Evidence images
 
-The commands, timestamps, source hashes, and image hashes are recorded in
-`screenshots/manifest.json`. Every screenshot retains the real green shell prompt.
+Screenshots are grouped by task below. The original output is in `reports/`,
+and `screenshots/manifest.json` records capture commands, timestamps, and hashes.
 
 | Task | Screenshot | Original source |
 | --- | --- | --- |

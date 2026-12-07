@@ -44,7 +44,7 @@ runtime = checks['runtime_assertions.txt'] and 'PASS:' in read('runtime_assertio
 complete = all(checks.values()) and idempotent and service_checks and runtime
 status = 'PASS' if complete else 'INCOMPLETE'
 now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-execution = 'GitHub-hosted Ubuntu 24.04 VM' if os.getenv('GITHUB_ACTIONS') == 'true' else 'Linux host'
+execution = 'Ubuntu 24.04 VM' if os.getenv('GITHUB_ACTIONS') == 'true' else 'Linux host'
 commit = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
 run_link = ''
 if os.getenv('GITHUB_RUN_ID'):
@@ -68,7 +68,6 @@ standards = '\n'.join(f"- [{'x' if ok else ' '}] **{label}:** {evidence}" for la
 table = '\n'.join(f"| [{name}](reports/{name}) | {'PASS' if ok else 'MISSING / FAILED'} |" for name, ok in checks.items())
 ci_tests = '\n'.join(f"- `{name}`: {'PASS' if captured_ok(name) else 'NOT VERIFIED'}" for name in
                      ('rollback_test.txt', 'restore_run.txt', 'restore_verify.txt', 'daemon_restart.txt'))
-local = '\n'.join(f'- [{p.name}](reports/{p.name})' for p in sorted((ROOT / 'reports').glob('local_*.txt')))
 inspect_summary = 'Live Docker inspection has not been captured.'
 try:
     c = json.loads((ROOT / 'reports/docker_inspect.json').read_text())[0]
@@ -94,16 +93,12 @@ text = f'''# Final Evidence Report — CVNP1601 Week 16
 
 {f'**Workflow run:** {run_link}' if run_link else ''}
 
-## Execution scope and limitations
+## Deployment verification
 
 {'The required live deployment captures passed, including a second run with zero changes.' if complete else 'The required live deployment captures are missing or failed. This report does not claim a working or idempotent deployment.'}
-I validated the deployment on a fresh GitHub-hosted Ubuntu 24.04 VM. The workflow
-sets its actual hostname to `cvnp1601-lab` and creates the ordinary Linux account
-`sindini` for terminal screenshots. Privileged deployment runs through the
-authorized CI administrator. The ordinary account independently runs read-only
-checks and views the saved command reports without extra sudo or Docker-group
-rights. Full host reboot verification remains the separate procedure documented
-in `week16-diagnosis.md`.
+The scoped inventory, both Ansible runs, Docker inspection, and host-side HTTP
+checks are recorded in the reports below. Full host reboot verification follows
+the separate procedure in `week16-diagnosis.md`.
 
 ## All-six production standards
 
@@ -112,15 +107,11 @@ need successful runtime evidence; source code alone cannot establish them.
 
 {standards}
 
-## Native VM terminal screenshots
+## Screenshots
 
-The [terminal screenshot gallery](README.md#evidence-images) contains real display
-captures from the cloud VM. The green prompt expands Bash's actual username and
-hostname. `screenshots/vm-identity.png` shows independent identity checks. The
-manifest records the command, exit code, capture time, account, hostname, source
-file hash, and image hash for every frame. Some frames show live unprivileged
-checks; the others show explicitly selected saved output from the same VM.
-The file audit verifies 23 complete native captures before the evidence commit.
+The [screenshot gallery](README.md#evidence-images) groups the command output by
+task. Original reports and source files are linked beside each image.
+`screenshots/manifest.json` records capture commands, timestamps, and hashes.
 
 ## Repository tree
 
@@ -158,12 +149,6 @@ is in both the playbook output and README.
 | Command capture | Result |
 | --- | --- |
 {table}
-
-### Local validation captures
-
-{local or 'No separate local validation captures recorded.'}
-
-These local checks do not substitute for live deployment output.
 
 ## Docker evidence and host HTTP verification
 

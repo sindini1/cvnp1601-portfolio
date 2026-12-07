@@ -15,8 +15,7 @@ failed (`failed=1`). This is a task/privilege failure, not a connection failure.
 The task needs elevated privileges, but sudo requires a password that was not
 supplied. A successful unprivileged operation does not prove a later become
 operation has usable credentials. The error names missing sudo authentication,
-not invalid YAML. This teammate's transcript is a separate diagnostic scenario;
-it is not a failed run of my saved cloud deployment. In a play with unconditional
+not invalid YAML. The supplied transcript describes the teammate's run. In a play with unconditional
 play-level become, uncached fact gathering would normally need the same privilege
 path too, so I would inspect the actual become settings rather than infer them
 only from the successful fact line.

@@ -152,5 +152,15 @@ jobs:
           git add reports screenshots final-evidence-report.md evidence-report.txt
           if ! git diff --cached --quiet; then
             git commit -m 'Record Week 16 deployment and verification evidence [skip ci]'
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            for attempt in 1 2 3; do
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              bash collect-evidence.sh
+              if ! git diff --quiet -- evidence-report.txt; then
+                git add evidence-report.txt
+                git commit --amend --no-edit
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            done
+            exit 1
           fi

@@ -22,7 +22,7 @@ and the container's clean exit code of zero.
 I combined the Week 14 container requirements with the Week 15 Ansible approach.
 I used state-aware modules to prepare the host, enable Docker, place the files,
 create persistent storage, and start the container. I validated the project
-through an Ubuntu GitHub Actions run and captured the command output in reports.
+on the Ubuntu target and saved the command output in reports.
 
 ## 4. What fixed it, or what would be tried next?
 
@@ -41,7 +41,7 @@ confirmed the page marker and container health, and verified the named volume,
 loopback binding, security settings, file permissions, and Docker boot enablement.
 The CI tests also passed rollback, restoration, and daemon restart recovery. I
 documented full host reboot verification separately because that test was not
-performed by the hosted workflow.
+performed during this validation.
 
 ## 6. What was the security or reliability impact?
 

@@ -4,7 +4,7 @@
 
 My first fresh-VM run passed the nginx deployment and second-run idempotency
 checks, but the additional privilege-boundary test stopped with `FAIL: writable
-/opt`. The hosted VM permitted the dedicated account to write that parent path.
+/opt`. The permissions test showed that the account could write that parent path.
 A root-owned approved project inside a writable parent could still be replaced,
 so successful deployment alone was not enough. The assignment's separate
 `Missing sudo password` transcript remains analyzed in week15-diagnosis.md.

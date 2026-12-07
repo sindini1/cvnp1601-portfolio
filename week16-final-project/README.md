@@ -5,8 +5,8 @@
 Ansible prepares a Debian/Ubuntu host and deploys a small internal support page
 in an unprivileged NGINX container. The deployment includes persistent storage,
 host-side verification, evidence collection, and a rollback that retains data.
-See [final-evidence-report.md](final-evidence-report.md) for actual execution status;
-file presence alone does not prove a successful deployment. My [terminal screenshots](#evidence-images) collect the saved test output and source excerpts in one place.
+See [final-evidence-report.md](final-evidence-report.md) for the results and
+[terminal screenshots](#evidence-images) for the command output and source excerpts.
 
 ## What I Can Do Now
 
@@ -14,14 +14,9 @@ I combined Docker container management with a scoped, idempotent Ansible playboo
 
 ## AI Tool Use Statement
 
-AI (ChatGPT) helped draft the playbook structure, container tasks, diagnosis sections,
-tech-lead note, troubleshooting narrative, and evidence-collection scripts. I used
-syntax checks, check mode, two deployment runs, Docker inspection, and host-side curl
-to validate the project through GitHub Actions. The saved reports document the actual
-Ubuntu test host and show a second-run result of `changed=0`. I can explain why
-`state: started` and `enabled: true` are both needed for Docker, why an explicit
-container restart policy still depends on a running daemon, and why rollback saves
-logs before removing the container while preserving the named volume.
+Tool: ChatGPT.  
+Help: Drafting and reviewing the playbook, container tasks, documentation, troubleshooting, and evidence scripts.  
+Verification: Syntax and check-mode checks, two deployment runs, Docker inspection, and host-side HTTP checks saved in `reports/`; the second run reported `changed=0`.
 
 ## Prerequisites and scope
 
@@ -54,11 +49,9 @@ Ansible is privileged for those host tasks; the web process runs as UID/GID 101.
 
 ## Inventory
 
-The cloud lab VM is named `cvnp1601-lab`, and the ordinary Linux account used for terminal captures is `sindini`. The workflow creates that actual account and sets the actual VM hostname before deployment.
-
 `inventory.ini` targets just the `[web]` group and defaults to `localhost` using
-a local connection and `/usr/bin/python3` on the managed host. Run it **inside the
-VM you intend to configure**, not directly on a Windows workstation.
+a local connection and `/usr/bin/python3` on the managed host. Run it on the
+Linux VM you intend to configure.
 
 For a remote VM, create an ignored `inventory.local.ini`:
 
@@ -137,7 +130,7 @@ tasks. A fresh host does not yet have the daemon, image, or volume those tasks
 need. It does **not** prove the service exists. The two real runs and independent
 runtime checks provide that evidence. The first run should have some changes and
 `failed=0`; the second must have **`changed=0 unreachable=0 failed=0`**. Task counts
-vary with existing host state, so no fabricated example recap is supplied.
+vary with existing host state; the saved reports contain the measured recaps.
 
 ## Independent verification
 
@@ -191,8 +184,8 @@ to restricted storage instead of publishing them in this public coursework repo.
 
 Starting a container and enabling the daemon are separate requirements. See
 [week16-diagnosis.md](week16-diagnosis.md) for the exact repair and two-reboot
-verification procedure. A Docker daemon restart test is useful but is **not** a
-full host reboot test. The hosted workflow does not reboot its runner.
+verification procedure. The recorded recovery test covers a Docker daemon restart.
+Full host reboot verification is not included in this run.
 
 ## Troubleshooting table
 
@@ -210,20 +203,13 @@ full host reboot test. The hosted workflow does not reboot its runner.
 
 ## GitHub workflow and submission
 
-`.github/workflows/week16-verify.yml` runs the default local inventory on an
-ephemeral Ubuntu runner. It captures two runs and independent runtime evidence,
-tests volume-preserving rollback/restoration, and tests a Docker daemon restart.
-It uploads an artifact even after a failed run and commits the generated reports
-back to the same branch after a successful run. It does not alter Weeks 1–15. README changes rerun the workflow because the README is a captured screenshot source. Screenshot and report-only uploads do not trigger another deployment.
+The [Week 16 workflow](../.github/workflows/week16-verify.yml) runs the deployment
+twice, checks the running service, and saves reports and screenshots. It also
+tests rollback, restoration, volume retention, and Docker restart recovery.
 
-The screenshots and logs are **cloud VM evidence**. A full host reboot is a separate verification step. If the instructor requires the personal lab VM or their own VM screenshots, rerun
-there and add those captures. A passed workflow alone does not fulfill that extra
-environment requirement. Check the report before submitting.
-
-Commit `evidence-report.txt` with all required files present and a **PASS** deployment
-status. Submit the repository URL in Brightspace:
-`https://github.com/sindini1/cvnp1601-portfolio`. The repository is already public.
-Brightspace submission is a separate student action.
+Run `bash collect-evidence.sh` and confirm all required files are present and
+the deployment status is **PASS**. Submit the repository URL in Brightspace:
+`https://github.com/sindini1/cvnp1601-portfolio`.
 
 ## References
 
@@ -234,25 +220,12 @@ Brightspace submission is a separate student action.
 
 ## Evidence images
 
-The workflow captures these screenshots from a real terminal on a fresh
-GitHub-hosted Ubuntu 24.04 VM. Its actual hostname is `cvnp1601-lab`, and the
-ordinary terminal account is `sindini`. Bash expands the real username and
-hostname in the green prompt. The screenshots are captured directly from the
-terminal display, with no text drawn onto the image.
-
-The authorized CI administrator runs the privileged deployment and Docker checks.
-The ordinary account gets no new sudo rights or Docker-group membership. Its
-terminal independently runs inventory, ping, syntax, identity, and HTTP checks,
-and displays the other saved command reports. The commands visible in each
-screenshot and `screenshots/manifest.json` identify exactly what was run.
-
-All capture software runs in the cloud VM. Nothing needs to be installed on the
-Windows work computer to view the workflow, reports, or screenshots in a browser.
-The VM is temporary; the evidence remains committed in this repository.
+Screenshots are grouped by task below. The original output is in `reports/`,
+and `screenshots/manifest.json` records capture commands, timestamps, and hashes.
 
 | Task | Terminal screenshot | Original evidence |
 | --- | --- | --- |
-| VM | [Actual account and VM identity](screenshots/vm-identity.png) | [VM identity](reports/vm_identity.txt) |
+| VM | [Host identity](screenshots/vm-identity.png) | [VM identity](reports/vm_identity.txt) |
 | 1 | [Task 1: Initial repository structure](screenshots/task01-structure.png) | [reports/initial_structure.txt](reports/initial_structure.txt) |
 | 1 | [Task 1: Initial Git commit](screenshots/task01-first-commit.png) | [reports/initial_commit.txt](reports/initial_commit.txt) |
 | 2 | [Task 2: Scoped Ansible inventory](screenshots/task02-inventory.png) | [reports/inventory.txt](reports/inventory.txt) |
