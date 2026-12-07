@@ -214,7 +214,7 @@ full host reboot test. The hosted workflow does not reboot its runner.
 ephemeral Ubuntu runner. It captures two runs and independent runtime evidence,
 tests volume-preserving rollback/restoration, and tests a Docker daemon restart.
 It uploads an artifact even after a failed run and commits the generated reports
-back to the same branch after a successful run. It does not alter Weeks 1–15. Documentation, screenshots, and report-only uploads do not trigger another deployment, so adding VM evidence later will preserve that evidence.
+back to the same branch after a successful run. It does not alter Weeks 1–15. README changes rerun the workflow because the README is a captured screenshot source. Screenshot and report-only uploads do not trigger another deployment.
 
 The screenshots and logs are **cloud VM evidence**. A full host reboot is a separate verification step. If the instructor requires the personal lab VM or their own VM screenshots, rerun
 there and add those captures. A passed workflow alone does not fulfill that extra
@@ -253,28 +253,28 @@ The VM is temporary; the evidence remains committed in this repository.
 | Task | Terminal screenshot | Original evidence |
 | --- | --- | --- |
 | VM | [Actual account and VM identity](screenshots/vm-identity.png) | [VM identity](reports/vm_identity.txt) |
-| 1 | [Task 1 | Initial repository structure](screenshots/task01-structure.png) | [reports/initial_structure.txt](reports/initial_structure.txt) |
-| 1 | [Task 1 | Initial Git commit](screenshots/task01-first-commit.png) | [reports/initial_commit.txt](reports/initial_commit.txt) |
-| 2 | [Task 2 | Scoped Ansible inventory](screenshots/task02-inventory.png) | [reports/inventory.txt](reports/inventory.txt) |
-| 2 | [Task 2 | Ansible ping](screenshots/task02-ping.png) | [reports/ping.txt](reports/ping.txt) |
-| 2 | [Task 2 | Playbook: prepare the host](screenshots/task02-playbook.png) | [site.yml](site.yml) |
-| 2 | [Task 2 | Playbook: container settings](screenshots/task02-container-tasks.png) | [site.yml](site.yml) |
-| 2 | [Task 2 | Explicit deployment values](screenshots/task02-settings.png) | [vars.yml](vars.yml) |
-| 2 | [Task 2 | Syntax check passed](screenshots/task02-syntax-check.png) | [reports/syntax_check.txt](reports/syntax_check.txt) |
-| 2 | [Task 2 | Check mode and its boundaries](screenshots/task02-check-mode.png) | [reports/check_mode.txt](reports/check_mode.txt) |
-| 3 | [Task 3 | First deployment run](screenshots/task03-first-run.png) | [reports/final_first_run.txt](reports/final_first_run.txt) |
-| 3 | [Task 3 | Second run: changed=0](screenshots/task03-second-run.png) | [reports/final_second_run.txt](reports/final_second_run.txt) |
-| 3 | [Task 3 | Running container and published port](screenshots/task03-container.png) | [reports/docker_ps.txt](reports/docker_ps.txt) |
-| 3 | [Task 3 | Timestamped container logs](screenshots/task03-logs.png) | [reports/docker_logs.txt](reports/docker_logs.txt) |
-| 3 | [Task 3 | Docker inspection](screenshots/task03-inspect.png) | [reports/docker_inspect.json](reports/docker_inspect.json) |
-| 3 | [Task 3 | Named persistent volume](screenshots/task03-volume.png) | [reports/volume.txt](reports/volume.txt) |
-| 3 | [Task 3 | Host HTTP verification: 200 OK](screenshots/task03-curl.png) | [reports/curl.txt](reports/curl.txt) |
-| 3 | [Task 3 | File permission verification](screenshots/task03-permissions.png) | [reports/permissions.txt](reports/permissions.txt) |
-| 4 | [Task 4 | README and AI tool use statement](screenshots/task04-readme.png) | [README.md](README.md) |
-| 4 | [Task 4 | Evidence before rollback; retain the volume](screenshots/task04-rollback.png) | [README.md](README.md) |
-| 5 | [Task 5 | Meaningful Git history](screenshots/task05-git-history.png) | [reports/git_history.txt](reports/git_history.txt) |
-| 5 | [Task 5 | Report header and production standards](screenshots/task05-final-report.png) | [final-evidence-report.md](final-evidence-report.md) |
-| 6 | [Additional test | Recovery after Docker restart](screenshots/task06-daemon-restart.png) | [reports/daemon_restart.txt](reports/daemon_restart.txt) |
+| 1 | [Task 1: Initial repository structure](screenshots/task01-structure.png) | [reports/initial_structure.txt](reports/initial_structure.txt) |
+| 1 | [Task 1: Initial Git commit](screenshots/task01-first-commit.png) | [reports/initial_commit.txt](reports/initial_commit.txt) |
+| 2 | [Task 2: Scoped Ansible inventory](screenshots/task02-inventory.png) | [reports/inventory.txt](reports/inventory.txt) |
+| 2 | [Task 2: Ansible ping](screenshots/task02-ping.png) | [reports/ping.txt](reports/ping.txt) |
+| 2 | [Task 2: Playbook: prepare the host](screenshots/task02-playbook.png) | [site.yml](site.yml) |
+| 2 | [Task 2: Playbook: container settings](screenshots/task02-container-tasks.png) | [site.yml](site.yml) |
+| 2 | [Task 2: Explicit deployment values](screenshots/task02-settings.png) | [vars.yml](vars.yml) |
+| 2 | [Task 2: Syntax check passed](screenshots/task02-syntax-check.png) | [reports/syntax_check.txt](reports/syntax_check.txt) |
+| 2 | [Task 2: Check mode and its boundaries](screenshots/task02-check-mode.png) | [reports/check_mode.txt](reports/check_mode.txt) |
+| 3 | [Task 3: First deployment run](screenshots/task03-first-run.png) | [reports/final_first_run.txt](reports/final_first_run.txt) |
+| 3 | [Task 3: Second run: changed=0](screenshots/task03-second-run.png) | [reports/final_second_run.txt](reports/final_second_run.txt) |
+| 3 | [Task 3: Running container and published port](screenshots/task03-container.png) | [reports/docker_ps.txt](reports/docker_ps.txt) |
+| 3 | [Task 3: Timestamped container logs](screenshots/task03-logs.png) | [reports/docker_logs.txt](reports/docker_logs.txt) |
+| 3 | [Task 3: Docker inspection](screenshots/task03-inspect.png) | [reports/docker_inspect.json](reports/docker_inspect.json) |
+| 3 | [Task 3: Named persistent volume](screenshots/task03-volume.png) | [reports/volume.txt](reports/volume.txt) |
+| 3 | [Task 3: Host HTTP verification: 200 OK](screenshots/task03-curl.png) | [reports/curl.txt](reports/curl.txt) |
+| 3 | [Task 3: File permission verification](screenshots/task03-permissions.png) | [reports/permissions.txt](reports/permissions.txt) |
+| 4 | [Task 4: README and AI tool use statement](screenshots/task04-readme.png) | [README.md](README.md) |
+| 4 | [Task 4: Evidence before rollback; retain the volume](screenshots/task04-rollback.png) | [README.md](README.md) |
+| 5 | [Task 5: Meaningful Git history](screenshots/task05-git-history.png) | [reports/git_history.txt](reports/git_history.txt) |
+| 5 | [Task 5: Report header and production standards](screenshots/task05-final-report.png) | [final-evidence-report.md](final-evidence-report.md) |
+| 6 | [Additional test: Recovery after Docker restart](screenshots/task06-daemon-restart.png) | [reports/daemon_restart.txt](reports/daemon_restart.txt) |
 
 To recreate the native screenshots, run **Week 16 - Deploy and collect evidence**
 from the repository's Actions tab. The pipeline checks all screenshot hashes and

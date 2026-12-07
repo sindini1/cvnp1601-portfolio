@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
+      - 'week16-final-project/README.md'
       - 'week16-final-project/site.yml'
       - 'week16-final-project/vars.yml'
       - 'week16-final-project/inventory.ini'
