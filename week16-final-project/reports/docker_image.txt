@@ -1,5 +1,5 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T18:00:15Z
+UTC: 2026-12-07T19:52:45Z
 Command: sudo -n docker image inspect nginxinc/nginx-unprivileged:1.28.0-alpine 
 
 [
@@ -68,10 +68,10 @@ Command: sudo -n docker image inspect nginxinc/nginx-unprivileged:1.28.0-alpine
         "Size": 48269757,
         "GraphDriver": {
             "Data": {
-                "LowerDir": "/var/lib/docker/overlay2/7be392f0ebcdc268a0b536b314c29cd61f2233a4a38aa5471bb3368e225a008e/diff:/var/lib/docker/overlay2/cb7fe423c40873c91cba28d348f3b8c0c70abf8e6f7ca6b2589afe36244c9e3e/diff:/var/lib/docker/overlay2/72222e16a2257377a021787e27c01bb61ab288072deba6471ffde416b80fd664/diff:/var/lib/docker/overlay2/6d117966a5e1ac0963b8cabe0de6f38921f20c02bf875872ba68dcb2ac291946/diff:/var/lib/docker/overlay2/1a09cce2aff5c57c84fdf95bbebe77b58c62011703d46f8e199cad55cdf0359b/diff:/var/lib/docker/overlay2/9eb48890a7eb4d949f0adefc7d5c147b6845a6d0a9ecc5dd4ad32350b4e4d9fc/diff:/var/lib/docker/overlay2/41c98f36715b417ff4b9d1689bc3f6380d15f5747d495b16d0f8c39203e6df62/diff:/var/lib/docker/overlay2/744c82adbbae56daf7eed76c4b05964e4132604ae7ad301f3aec65810e2831b0/diff",
-                "MergedDir": "/var/lib/docker/overlay2/37d2df5a217822e3912e2c183eaff47e8e9465db9d75b0653926f5b4701cb73a/merged",
-                "UpperDir": "/var/lib/docker/overlay2/37d2df5a217822e3912e2c183eaff47e8e9465db9d75b0653926f5b4701cb73a/diff",
-                "WorkDir": "/var/lib/docker/overlay2/37d2df5a217822e3912e2c183eaff47e8e9465db9d75b0653926f5b4701cb73a/work"
+                "LowerDir": "/var/lib/docker/overlay2/911792cd840a56583b1def22b14c17d9d3c36ebbf69f8f4bef9a4b64936ee65e/diff:/var/lib/docker/overlay2/094481dce8714a6777a817347613246b1c1118afba7be7c5894c10b32814b200/diff:/var/lib/docker/overlay2/56a6cba25a15dae820ab8c7d49ae8b45b70c77eba9e81bbf669fb66224622236/diff:/var/lib/docker/overlay2/85e56879b39ac984eea154bbd34f43c2fc1967fd4eb0845ff76c726563d51ef9/diff:/var/lib/docker/overlay2/179ec911b15c4316418afe5a85af30737d357d7d6a75c27d138c36f7da126376/diff:/var/lib/docker/overlay2/107e860423c249172e233fff460e06ed4f1d8d6753b74d92fdf62006f4d4c752/diff:/var/lib/docker/overlay2/22eb26712b413dc2995a317dc91953eb102fad0e1ee6d4f7ee92a772ad459171/diff:/var/lib/docker/overlay2/3a4588b8f1c7574cdc3f6a9024d2e14fbf23ea81acdd025c1003a2b4482ecd32/diff",
+                "MergedDir": "/var/lib/docker/overlay2/c9c4b207e5c6ff9e8c2bb1e3d3ca23ed72fd0192983431cd43fa290557698aec/merged",
+                "UpperDir": "/var/lib/docker/overlay2/c9c4b207e5c6ff9e8c2bb1e3d3ca23ed72fd0192983431cd43fa290557698aec/diff",
+                "WorkDir": "/var/lib/docker/overlay2/c9c4b207e5c6ff9e8c2bb1e3d3ca23ed72fd0192983431cd43fa290557698aec/work"
             },
             "Name": "overlay2"
         },

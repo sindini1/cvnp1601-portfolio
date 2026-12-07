@@ -1,7 +1,7 @@
 [
     {
-        "Id": "6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313",
-        "Created": "2026-12-07T18:00:01.908389409Z",
+        "Id": "42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a",
+        "Created": "2026-12-07T19:52:31.455399454Z",
         "Path": "nginx",
         "Args": [
             "-g",
@@ -14,24 +14,24 @@
             "Restarting": false,
             "OOMKilled": false,
             "Dead": false,
-            "Pid": 7971,
+            "Pid": 8160,
             "ExitCode": 0,
             "Error": "",
-            "StartedAt": "2026-12-07T18:00:09.143397086Z",
-            "FinishedAt": "2026-12-07T18:00:08.64858482Z",
+            "StartedAt": "2026-12-07T19:52:38.691028252Z",
+            "FinishedAt": "2026-12-07T19:52:38.184966993Z",
             "Health": {
                 "Status": "healthy",
                 "FailingStreak": 0,
                 "Log": [
                     {
-                        "Start": "2026-12-07T18:00:07.039595213Z",
-                        "End": "2026-12-07T18:00:07.062465163Z",
+                        "Start": "2026-12-07T19:52:36.588134909Z",
+                        "End": "2026-12-07T19:52:36.611204052Z",
                         "ExitCode": 0,
                         "Output": ""
                     },
                     {
-                        "Start": "2026-12-07T18:00:14.230201754Z",
-                        "End": "2026-12-07T18:00:14.253246486Z",
+                        "Start": "2026-12-07T19:52:43.776582472Z",
+                        "End": "2026-12-07T19:52:43.799788961Z",
                         "ExitCode": 0,
                         "Output": ""
                     }
@@ -39,10 +39,10 @@
             }
         },
         "Image": "sha256:4a0915357175dbe21d4a8a05fd0438580f6dbb950011b8f3e6495551ab22408f",
-        "ResolvConfPath": "/var/lib/docker/containers/6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313/resolv.conf",
-        "HostnamePath": "/var/lib/docker/containers/6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313/hostname",
-        "HostsPath": "/var/lib/docker/containers/6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313/hosts",
-        "LogPath": "/var/lib/docker/containers/6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313/6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313-json.log",
+        "ResolvConfPath": "/var/lib/docker/containers/42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a/hostname",
+        "HostsPath": "/var/lib/docker/containers/42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a/hosts",
+        "LogPath": "/var/lib/docker/containers/42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a/42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a-json.log",
         "Name": "/final-web",
         "RestartCount": 0,
         "Driver": "overlay2",
@@ -166,11 +166,11 @@
         },
         "GraphDriver": {
             "Data": {
-                "ID": "6d0c775184ad0f4a73d10374c5e3fc7a76bcdaf9681604900ce3e93c5e204313",
-                "LowerDir": "/var/lib/docker/overlay2/d1be93775b0b9ed08e71dca9647d049eaecdf3edc7b95d7451a676ce8ff32355-init/diff:/var/lib/docker/overlay2/37d2df5a217822e3912e2c183eaff47e8e9465db9d75b0653926f5b4701cb73a/diff:/var/lib/docker/overlay2/7be392f0ebcdc268a0b536b314c29cd61f2233a4a38aa5471bb3368e225a008e/diff:/var/lib/docker/overlay2/cb7fe423c40873c91cba28d348f3b8c0c70abf8e6f7ca6b2589afe36244c9e3e/diff:/var/lib/docker/overlay2/72222e16a2257377a021787e27c01bb61ab288072deba6471ffde416b80fd664/diff:/var/lib/docker/overlay2/6d117966a5e1ac0963b8cabe0de6f38921f20c02bf875872ba68dcb2ac291946/diff:/var/lib/docker/overlay2/1a09cce2aff5c57c84fdf95bbebe77b58c62011703d46f8e199cad55cdf0359b/diff:/var/lib/docker/overlay2/9eb48890a7eb4d949f0adefc7d5c147b6845a6d0a9ecc5dd4ad32350b4e4d9fc/diff:/var/lib/docker/overlay2/41c98f36715b417ff4b9d1689bc3f6380d15f5747d495b16d0f8c39203e6df62/diff:/var/lib/docker/overlay2/744c82adbbae56daf7eed76c4b05964e4132604ae7ad301f3aec65810e2831b0/diff",
-                "MergedDir": "/var/lib/docker/overlay2/d1be93775b0b9ed08e71dca9647d049eaecdf3edc7b95d7451a676ce8ff32355/merged",
-                "UpperDir": "/var/lib/docker/overlay2/d1be93775b0b9ed08e71dca9647d049eaecdf3edc7b95d7451a676ce8ff32355/diff",
-                "WorkDir": "/var/lib/docker/overlay2/d1be93775b0b9ed08e71dca9647d049eaecdf3edc7b95d7451a676ce8ff32355/work"
+                "ID": "42547be23dc1557b9a7566c3107c1b3a53a22c4d2efce8551739e70b916b6a1a",
+                "LowerDir": "/var/lib/docker/overlay2/438e4fc90722bfcb1d22b84a19706f5b075aacf838a7c5c4cb74fdb2a4d74114-init/diff:/var/lib/docker/overlay2/c9c4b207e5c6ff9e8c2bb1e3d3ca23ed72fd0192983431cd43fa290557698aec/diff:/var/lib/docker/overlay2/911792cd840a56583b1def22b14c17d9d3c36ebbf69f8f4bef9a4b64936ee65e/diff:/var/lib/docker/overlay2/094481dce8714a6777a817347613246b1c1118afba7be7c5894c10b32814b200/diff:/var/lib/docker/overlay2/56a6cba25a15dae820ab8c7d49ae8b45b70c77eba9e81bbf669fb66224622236/diff:/var/lib/docker/overlay2/85e56879b39ac984eea154bbd34f43c2fc1967fd4eb0845ff76c726563d51ef9/diff:/var/lib/docker/overlay2/179ec911b15c4316418afe5a85af30737d357d7d6a75c27d138c36f7da126376/diff:/var/lib/docker/overlay2/107e860423c249172e233fff460e06ed4f1d8d6753b74d92fdf62006f4d4c752/diff:/var/lib/docker/overlay2/22eb26712b413dc2995a317dc91953eb102fad0e1ee6d4f7ee92a772ad459171/diff:/var/lib/docker/overlay2/3a4588b8f1c7574cdc3f6a9024d2e14fbf23ea81acdd025c1003a2b4482ecd32/diff",
+                "MergedDir": "/var/lib/docker/overlay2/438e4fc90722bfcb1d22b84a19706f5b075aacf838a7c5c4cb74fdb2a4d74114/merged",
+                "UpperDir": "/var/lib/docker/overlay2/438e4fc90722bfcb1d22b84a19706f5b075aacf838a7c5c4cb74fdb2a4d74114/diff",
+                "WorkDir": "/var/lib/docker/overlay2/438e4fc90722bfcb1d22b84a19706f5b075aacf838a7c5c4cb74fdb2a4d74114/work"
             },
             "Name": "overlay2"
         },
@@ -195,7 +195,7 @@
             }
         ],
         "Config": {
-            "Hostname": "6d0c775184ad",
+            "Hostname": "42547be23dc1",
             "Domainname": "",
             "User": "101:101",
             "AttachStdin": false,
@@ -255,8 +255,8 @@
         },
         "NetworkSettings": {
             "Bridge": "",
-            "SandboxID": "8e62b2a62d065e0c31617a2a0bdbd2a2f479a56a9e6040d009aeb5d69beba14b",
-            "SandboxKey": "/var/run/docker/netns/8e62b2a62d06",
+            "SandboxID": "9e3f722ca4b11ebc98564f1e02a10490a571d44f0d8de8b6e88814727d316ed0",
+            "SandboxKey": "/var/run/docker/netns/9e3f722ca4b1",
             "Ports": {
                 "8080/tcp": [
                     {
@@ -270,24 +270,24 @@
             "LinkLocalIPv6PrefixLen": 0,
             "SecondaryIPAddresses": null,
             "SecondaryIPv6Addresses": null,
-            "EndpointID": "2a422d9b479966276ff453df6477359052f9adcff444a4804a0342284dd45402",
+            "EndpointID": "78c46b4ae0be99e62655d5150c7faa2cbf3381c6b73b5a860d760506958b68c4",
             "Gateway": "172.17.0.1",
             "GlobalIPv6Address": "",
             "GlobalIPv6PrefixLen": 0,
             "IPAddress": "172.17.0.2",
             "IPPrefixLen": 16,
             "IPv6Gateway": "",
-            "MacAddress": "7a:74:a1:f1:d0:c8",
+            "MacAddress": "e2:f5:f6:52:f1:16",
             "Networks": {
                 "bridge": {
                     "IPAMConfig": null,
                     "Links": null,
                     "Aliases": null,
-                    "MacAddress": "7a:74:a1:f1:d0:c8",
+                    "MacAddress": "e2:f5:f6:52:f1:16",
                     "DriverOpts": null,
                     "GwPriority": 0,
-                    "NetworkID": "77622948f0ca00974f5492589ed6990ff8d1f8334e7fed5725ba8180a829d208",
-                    "EndpointID": "2a422d9b479966276ff453df6477359052f9adcff444a4804a0342284dd45402",
+                    "NetworkID": "c64815fab599b6262e952e38b51358a616c84cfb89a979c0a4385cedbcefef6f",
+                    "EndpointID": "78c46b4ae0be99e62655d5150c7faa2cbf3381c6b73b5a860d760506958b68c4",
                     "Gateway": "172.17.0.1",
                     "IPAddress": "172.17.0.2",
                     "IPPrefixLen": 16,

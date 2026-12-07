@@ -1,10 +1,10 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:59:52Z
+UTC: 2026-12-07T19:52:19Z
 Command: bash scripts/rollback.sh 
 
 final-web
 final-web
-Preserved logs, configuration, and final-web-data. Evidence: reports/rollback-20261207T175952-6287
+Preserved logs, configuration, and final-web-data. Evidence: reports/rollback-20261207T195219-6479
 Restore: ansible-playbook -i inventory.ini site.yml
 
 Exit status: 0

@@ -1,17 +1,17 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T18:00:08Z
+UTC: 2026-12-07T19:52:38Z
 Command: bash -c $'\n  set -euo pipefail\n  before=$(sudo docker inspect --format "{{.Id}}" final-web)\n  sudo systemctl restart docker\n  systemctl is-enabled docker\n  systemctl is-active docker\n  for attempt in $(seq 1 30); do\n    if test "$(sudo docker inspect --format "{{.State.Health.Status}}" final-web)" = healthy; then break; fi\n    sleep 2\n  done\n  curl --fail --silent --show-error --head http://127.0.0.1:8080/\n  after=$(sudo docker inspect --format "{{.Id}}" final-web)\n  test "$before" = "$after"\n  printf "PASS: same container recovered after daemon restart. Host was not rebooted.\\n"\n' 
 
 enabled
 active
 HTTP/1.1 200 OK
 Server: nginx
-Date: Mon, 07 Dec 2026 18:00:15 GMT
+Date: Mon, 07 Dec 2026 19:52:44 GMT
 Content-Type: text/html
 Content-Length: 1448
-Last-Modified: Mon, 07 Dec 2026 17:59:28 GMT
+Last-Modified: Mon, 07 Dec 2026 19:51:52 GMT
 Connection: keep-alive
-ETag: "6b16f400-5a8"
+ETag: "6b170e58-5a8"
 Accept-Ranges: bytes
 
 PASS: same container recovered after daemon restart. Host was not rebooted.

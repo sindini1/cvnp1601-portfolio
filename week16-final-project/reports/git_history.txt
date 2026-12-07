@@ -1,14 +1,14 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T17:59:52Z
+UTC: 2026-12-07T19:52:19Z
 Command: git log -8 --oneline 
 
+01af749 Streamline Week 15 and Week 16 handoff documentation
+c9e17fe Record Week 15 deployment and verification evidence [skip ci]
+e68d8a9 Count actual privilege-test result lines without counting quoted commands
+ca20c2f Protect the approved Week 15 runner beneath non-writable system directories
+5757a15 Complete Week 15 handoff checks and capture real VM evidence
+d30291c Record Week 16 deployment and verification evidence [skip ci]
 d4c2505 Fix screenshot gallery links and refresh evidence when the README changes
 de444d5 Record Week 16 deployment and verification evidence [skip ci]
-e350031 Run VM terminal capture from the ordinary account's accessible home directory
-3e621b9 Run Week 16 on a named Ubuntu lab VM and capture actual terminal screenshots
-f873444 Remove image headings and keep evidence sources in the main README [skip ci]
-2a01586 Use one Week 16 README and match Windows Terminal evidence styling [skip ci]
-f9498d1 Refine Week 16 first-person handoff and add dark evidence views [skip ci]
-22bf40d Record Week 16 deployment and verification evidence [skip ci]
 
 Exit status: 0

@@ -2,12 +2,12 @@
 
 **Author:** Sincere Harvey  
 **Hostname:** `cvnp1601-lab`  
-**UTC timestamp:** 2026-12-07T18:00:32+00:00  
+**UTC timestamp:** 2026-12-07T19:53:01+00:00  
 **Execution environment:** Ubuntu 24.04 VM  
-**Source commit:** `d4c25053c5d4130a883b32ddcfdc9b9c77fd3f93`  
+**Source commit:** `01af7495c275f28b3901b2ddd88f046c5bcc1127`  
 **Deployment evidence status:** **PASS**
 
-**Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47885048943
+**Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47904259137
 
 ## Deployment verification
 
@@ -91,6 +91,11 @@ reports/rollback-20261207T175952-6287/context.txt
 reports/rollback-20261207T175952-6287/inspect.json
 reports/rollback-20261207T175952-6287/volume-after.json
 reports/rollback-20261207T175952-6287/volume-before.json
+reports/rollback-20261207T195219-6479/container.log
+reports/rollback-20261207T195219-6479/context.txt
+reports/rollback-20261207T195219-6479/inspect.json
+reports/rollback-20261207T195219-6479/volume-after.json
+reports/rollback-20261207T195219-6479/volume-before.json
 reports/rollback_test.txt
 reports/runtime_assertions.txt
 reports/syntax_check.txt

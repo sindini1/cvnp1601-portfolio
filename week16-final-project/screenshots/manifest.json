@@ -3,7 +3,7 @@
   "complete": true,
   "hostname": "cvnp1601-lab",
   "user": "sindini",
-  "source_commit": "d4c25053c5d4130a883b32ddcfdc9b9c77fd3f93",
+  "source_commit": "01af7495c275f28b3901b2ddd88f046c5bcc1127",
   "environment": "Fresh GitHub-hosted Ubuntu 24.04 VM",
   "images": [
     {
@@ -15,8 +15,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:17.867698+00:00",
-      "source_sha256": "db332d57a96185bd73c14168c2d31ee824748f9f36eeeef6eba1362ada27b6a6",
+      "captured_at": "2026-12-07T19:52:47.265974+00:00",
+      "source_sha256": "365f4c370c00c4fa60e2fffc5bfae8a9c3ade7f14be2833c36dd4b9e42d1973f",
       "image_sha256": "2d5269cdb717ac34585e672f795a215d9bd5290a356fa222dfc90d08fdc7da66"
     },
     {
@@ -28,9 +28,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:18.491955+00:00",
-      "source_sha256": "597fd16546fbd6341fc2accd6fc6f16474e79b9aa11c73e31a55be03b12e35cf",
-      "image_sha256": "af366a1d11525e0496afbb79f6e42aed0cc610207128a5dd7e4304c9fe1aa854"
+      "captured_at": "2026-12-07T19:52:47.888455+00:00",
+      "source_sha256": "0f7f912e51d2e457d8b04c96a46748a65827fe7aa202994a4bc60b94ef737df0",
+      "image_sha256": "90db739e42d4dc951d718fe97904d865d84b89c58d7fdc40990da67aa4bb9ae9"
     },
     {
       "file": "task01-first-commit.png",
@@ -41,9 +41,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:19.087468+00:00",
-      "source_sha256": "0660f55794190f510e28f6f4d3f3a3af748427e9d106d7e1ac9d40463b89966b",
-      "image_sha256": "d063fc2734ddfec25c6f6efe23da489b1438add1704f5a273a5c5ba978b0f5c2"
+      "captured_at": "2026-12-07T19:52:48.482303+00:00",
+      "source_sha256": "8bfea58ed6201b24a8392d0ae33f6fc3c9fc24c71dfcd60d192555fc1025ad8a",
+      "image_sha256": "d1605195969d37d9ed80687e9547456554914dbdb9f17ca0d02457bdcb08ff04"
     },
     {
       "file": "task02-inventory.png",
@@ -54,8 +54,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:19.983269+00:00",
-      "source_sha256": "fbdcd6e27c8277e7e3667fafee0ce7a4eb6deae890d32e28d0a6bfdb83a0b9a1",
+      "captured_at": "2026-12-07T19:52:49.376157+00:00",
+      "source_sha256": "601f5b9ca6915f1da1f38b8b6c3b49e2ba56015a9612a4d86cac7598cb403efe",
       "image_sha256": "520705bce4f48885fe77d532d6bfa66f02d9d69707d0ff5857beb33576b8322e"
     },
     {
@@ -67,8 +67,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:21.176830+00:00",
-      "source_sha256": "0717e8405dfd8c54955f2e4e72e1b3ce2c2250c7a0ad9e8afdd70b181813061b",
+      "captured_at": "2026-12-07T19:52:50.671496+00:00",
+      "source_sha256": "08ad00900b9e64e4f9d43cf4e2cd947671ce4aaf6a0ec654ebe9cead0a95719f",
       "image_sha256": "3d6c054bfc76b8a8b21f3c129305b04949363b8b012f86a5c742668dacd61d02"
     },
     {
@@ -80,7 +80,7 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:21.779084+00:00",
+      "captured_at": "2026-12-07T19:52:51.280334+00:00",
       "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af",
       "image_sha256": "b59c3b2359b788506e8775546214831cd722c266a84e96449e2d95eaa9050e2d"
     },
@@ -93,7 +93,7 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:22.380838+00:00",
+      "captured_at": "2026-12-07T19:52:51.882488+00:00",
       "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af",
       "image_sha256": "c9f27f66d5c70c463b77122dad3447ac39adadb98a48e8af5523544b6ec11320"
     },
@@ -106,7 +106,7 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:22.974653+00:00",
+      "captured_at": "2026-12-07T19:52:52.475412+00:00",
       "source_sha256": "f5a668dbd0508795a4e597d5c48811ffb0ae5ea79d596d5f5dd73c11e1c40c4b",
       "image_sha256": "82420a05f21d48d3a8831437da68cba3665c12290f5ce29b3999223b4da54372"
     },
@@ -119,8 +119,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:23.868806+00:00",
-      "source_sha256": "00712a7d354c1d9585f27f8a9fcfb0afa84781834d5e34aee9f0a9db82ca1204",
+      "captured_at": "2026-12-07T19:52:53.368859+00:00",
+      "source_sha256": "9834a88613db5242492352e9a43316fa2c3f6e223d39437c575e32e9a256ebbb",
       "image_sha256": "117393ea5ecb436dc8adeb4e8697d3464e5469ef050fa90914803248bdf66497"
     },
     {
@@ -132,8 +132,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:24.469404+00:00",
-      "source_sha256": "0d6e513b66445040de47cb150449bd8354209c120cc64de47244607efc7b48aa",
+      "captured_at": "2026-12-07T19:52:53.971243+00:00",
+      "source_sha256": "689d7ed40a1f3e6f572eba7907890272940a8eb1de809f4ef0ea07f9ec347924",
       "image_sha256": "725c77aafdb2f73a4c41cfb1de338a6297f61d054c69e27e26e7287b6c4687af"
     },
     {
@@ -145,8 +145,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:25.071842+00:00",
-      "source_sha256": "18025b2431b8d7169233ec0b596176ae984555dcb2a641ac824cb0773261626a",
+      "captured_at": "2026-12-07T19:52:54.572632+00:00",
+      "source_sha256": "cb8d35b2f93e09f6b904d9ca93b1ed092558e70c90589cfcd9526f0c5d3867ef",
       "image_sha256": "1d5db72dfc7e41b1f4e4de219850565e07cb1722374474ab31bf5c6eb61e0cae"
     },
     {
@@ -158,8 +158,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:25.671418+00:00",
-      "source_sha256": "25e6d094125c9496057e28b5e6360e2aff272f46770e3c9c1303837ca4e2a969",
+      "captured_at": "2026-12-07T19:52:55.174312+00:00",
+      "source_sha256": "a86ab9d6ebf2cba85f61d906a74c753b17192b0d82e47a1a0af64f8067cb7200",
       "image_sha256": "6621ad8bb8041a240778f4245ef5a462963b8beb5039ae7642987e0ee5c0ba00"
     },
     {
@@ -171,9 +171,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:26.265998+00:00",
-      "source_sha256": "7d390f3c900d1042539e3ed8db6cc39b3651df03414667546c50fb136226d094",
-      "image_sha256": "a50708ee6729e5c2ffd0851fc47f77d3529aca78400924b5a8678670d0b4714e"
+      "captured_at": "2026-12-07T19:52:55.765952+00:00",
+      "source_sha256": "d41e4f112dba8b6da08d8806c0f4f8f89369056c9920457a4b60eb5f200dd09d",
+      "image_sha256": "c96ee864637f8a7c8c151dfd5427db42608f026d278afb16abd99fac43a9cbfa"
     },
     {
       "file": "task03-logs.png",
@@ -184,9 +184,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:26.893215+00:00",
-      "source_sha256": "f35660a73a8eaf3be9dbccf8a63cd322d27b1e0997850d39b3fe7f9dacd5632b",
-      "image_sha256": "d83342f0e517a8e5ec249ee24742b7afe48bca7f6a8cd3f7069953d8c13194db"
+      "captured_at": "2026-12-07T19:52:56.394762+00:00",
+      "source_sha256": "5cb7a18593de8390db5c84d11f32c9d4ea16e492492ebe4db4fb2e2b152e4264",
+      "image_sha256": "197d7660bdc87e0cf505533b2b0f81d58f5c735718ff4fd221a0d48e8660e1b6"
     },
     {
       "file": "task03-inspect.png",
@@ -197,8 +197,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:27.492269+00:00",
-      "source_sha256": "0b115a0a0cd35e4cb925e2aaf8172be84334d52f1c6a0704f4beaac2a0e3309c",
+      "captured_at": "2026-12-07T19:52:56.989436+00:00",
+      "source_sha256": "59073883defda7e9c11b40c1ee396592a396ac99dd3be9e9f83a613f16f1fed4",
       "image_sha256": "09b789e6d0ff3906faa3938580cb5c55fb25f2accad618e2178dbd969c66ec14"
     },
     {
@@ -210,9 +210,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:28.088561+00:00",
-      "source_sha256": "cec0a9e1971a4b1008d3138f49f82c3e95d45b6d65db59340a6cd0555b8e25c6",
-      "image_sha256": "1095294622beb31f9c5430d592581bd7c7cf34cf430dffe6a28eb608966507a2"
+      "captured_at": "2026-12-07T19:52:57.583401+00:00",
+      "source_sha256": "0d21cafc779be76e25022be8260398efac37f6dc221365c7eb297f270c5f1dc8",
+      "image_sha256": "d829f9b5df30594b25d3084ee1f78a2c460f2d8e4745ca733c796a791ec7a7f8"
     },
     {
       "file": "task03-curl.png",
@@ -223,9 +223,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:28.681636+00:00",
-      "source_sha256": "ecc2bc27d2459875080472e73c8715ed229fae5f5ee82ee562ec9f6fe156d17e",
-      "image_sha256": "82e6ceaffcbc763f50392666878b978b3b96db99f8ea30a6df9546b653cf9f64"
+      "captured_at": "2026-12-07T19:52:58.177972+00:00",
+      "source_sha256": "bacae59d4ce40ae35c5e0f013999f80f7672c94fbfdc65d012a407ee68d149fb",
+      "image_sha256": "7e84a785c43c8961f57ef7d74d2a11baeb5de77c70584ea1fdcd712a8c4775e3"
     },
     {
       "file": "task03-permissions.png",
@@ -236,9 +236,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:29.276973+00:00",
-      "source_sha256": "57f430dc9005f9e5dd9a5bd6889a42b91b86d3049a1ea01524568ea7b4b09dde",
-      "image_sha256": "e50926925a5060b203937d34230d520b842e60b56fa0bf549b1a9891f9090376"
+      "captured_at": "2026-12-07T19:52:58.769248+00:00",
+      "source_sha256": "231636a35a050c9c414aca5634f4ea1c45682cb3f030135c6fd055ca5057fdc4",
+      "image_sha256": "e6c01a42896de83ebba437c8f2e6f34b2350825091ba8d1ee758ef8bd494482e"
     },
     {
       "file": "task04-readme.png",
@@ -249,9 +249,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:29.878736+00:00",
-      "source_sha256": "12f03e0fff75f151a42193189a708704a14ca908cc32af4f76631b3506c821f6",
-      "image_sha256": "b35f18affbd327a3aa2f22340d3ce186fab4f6f51f69e4b45d3c770466259b27"
+      "captured_at": "2026-12-07T19:52:59.369571+00:00",
+      "source_sha256": "f96a3802993c196ba24f885f0c24ca2053cf25e95b5c118864f46b41585032da",
+      "image_sha256": "b2ec19949e6f93082f09951457700dd99f1db4d2340728eb3a565de03d18f96e"
     },
     {
       "file": "task04-rollback.png",
@@ -262,8 +262,8 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:30.481933+00:00",
-      "source_sha256": "12f03e0fff75f151a42193189a708704a14ca908cc32af4f76631b3506c821f6",
+      "captured_at": "2026-12-07T19:52:59.974711+00:00",
+      "source_sha256": "f96a3802993c196ba24f885f0c24ca2053cf25e95b5c118864f46b41585032da",
       "image_sha256": "9312269deae3a97035df61b4b37f0d25b75921390d7d709273049266d8ee11cd"
     },
     {
@@ -275,9 +275,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:31.081880+00:00",
-      "source_sha256": "169044581dafc1d44be2efa4b4031eb6be1e7c09608295aeb0e89fc77cbcdbdf",
-      "image_sha256": "3ff345b8c9d4b375282033269ef836115f0711a06a43d749c27b4b3ce66a5551"
+      "captured_at": "2026-12-07T19:53:00.570598+00:00",
+      "source_sha256": "78dfef83286c12c61ebcd4cffde36f7e66910cf1d59f4a3893cc82e50692c0e3",
+      "image_sha256": "d3ab60747d045ebcddcec05dc55cf94ac068a146d5a71bf030dcdff73a30a476"
     },
     {
       "file": "task06-daemon-restart.png",
@@ -288,9 +288,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:31.682034+00:00",
-      "source_sha256": "81a74628a0e96de95f9c230bdd4adbd86725d11f652617139e9b05129fb5e1d3",
-      "image_sha256": "a7461e53ce2eabdff8b920979469ce74532379e7c0580d2c515c7cd0032ed0e9"
+      "captured_at": "2026-12-07T19:53:01.167570+00:00",
+      "source_sha256": "640b1f32c54c440eac3e7487e4940490d3e4bc192b4e81cc83ba2d7e774b491e",
+      "image_sha256": "db0d8e818fa54afb0c78aeab26b772fbdff0c77dedc09adc8d1df662823a6485"
     },
     {
       "file": "task05-final-report.png",
@@ -301,9 +301,9 @@
       "exit_status": 0,
       "hostname": "cvnp1601-lab",
       "user": "sindini",
-      "captured_at": "2026-12-07T18:00:32.945872+00:00",
-      "source_sha256": "164655e48d40e7c88618d1777396284959575f3c71be5968bbd32da3494ce9bf",
-      "image_sha256": "5b3db6aab4cf9c588a27e0da9d70ef4cdf54b64be5d6ea308c9695312a94d46e"
+      "captured_at": "2026-12-07T19:53:02.413093+00:00",
+      "source_sha256": "754148100289196800857d43d94b21d3ae94ba4f6d1b52f311867568f13a6643",
+      "image_sha256": "4aafedf972266b04e99d3fd9b6738451f63d7835c1d466912078fc1373ebe750"
     }
   ]
 }

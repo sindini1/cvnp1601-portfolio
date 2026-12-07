@@ -1,12 +1,12 @@
 Hostname: cvnp1601-lab
-UTC: 2026-12-07T18:00:15Z
+UTC: 2026-12-07T19:52:45Z
 Command: ss -ltn 
 
 State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
-LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
 LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*          
 LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*          
-LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
 LISTEN 0      4096            [::]:22           [::]:*          
 
 Exit status: 0
