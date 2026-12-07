@@ -35,6 +35,7 @@ missing=0
 import hashlib, json
 from pathlib import Path
 m = json.loads(Path('screenshots/manifest.json').read_text())
+assert isinstance(m, dict), 'Native VM terminal capture has not completed'
 assert m.get('kind') == 'native-terminal-captures' and m.get('complete') is True
 assert m['hostname'] == 'cvnp1601-lab' and m['user'] == 'sindini'
 assert len(m['images']) == 23

@@ -102,13 +102,18 @@ jobs:
           set -Eeuo pipefail
           bash scripts/verify-runtime.sh
           capture_root=/home/sindini/cvnp1601-portfolio
-          sudo -u sindini -H git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" "$capture_root"
-          sudo -u sindini -H git -C "$capture_root" checkout --detach "$GITHUB_SHA"
+          sudo -u sindini -H bash -c '
+            set -euo pipefail
+            cd "$HOME"
+            git clone --no-checkout "$1" "$2"
+            git -C "$2" checkout --detach "$3"
+          ' _ "https://github.com/${GITHUB_REPOSITORY}.git" "$capture_root" "$GITHUB_SHA"
           sudo rsync -a --chown=sindini:sindini reports/ "$capture_root/week16-final-project/reports/"
           result=0
           sudo -u sindini -H env \
             PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ANSIBLE_COLLECTIONS_PATH="$ANSIBLE_COLLECTIONS_PATH" \
             GITHUB_ACTIONS=true GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_RUN_ID="$GITHUB_RUN_ID" \
+            bash -c 'cd "$HOME"; exec "$@"' _ \
             python "$capture_root/week16-final-project/scripts/capture-vm-terminal.py" || result=$?
           sudo rsync -a --chown="$(id -un):$(id -gn)" "$capture_root/week16-final-project/reports/" reports/
           sudo rsync -a --delete --chown="$(id -un):$(id -gn)" "$capture_root/week16-final-project/screenshots/" screenshots/
