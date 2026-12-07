@@ -32,9 +32,8 @@ def content(source):
 def draw_view(name, task, title, source, text=None, selection='Complete source file'):
     value = content(source) if text is None else text
     lines = []
-    header = [f'# {title}', f'# Source: {source}',
-              f'# Rendered evidence view | {selection}', '']
-    for line in header + value.expandtabs(4).splitlines():
+    # Titles, sources, and excerpt descriptions live in the main README/manifest.
+    for line in value.expandtabs(4).splitlines():
         lines.extend(textwrap.wrap(line, width=COLUMNS, replace_whitespace=False,
                                    drop_whitespace=False) or [''])
     height = max(200, 2 * PAD + LINE * len(lines))

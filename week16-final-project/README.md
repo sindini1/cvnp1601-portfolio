@@ -237,8 +237,9 @@ Brightspace submission is a separate student action.
 
 I formatted these views to match my Windows Terminal examples: black background,
 compact gray monospace text, and tight spacing. They are rendered from the saved
-reports and source files. Each image identifies its source and labels excerpts or
-selected JSON fields. The original reports retain the complete command output.
+reports and source files. The table links each image to its original file, and
+`screenshots/manifest.json` records source file hashes and excerpt details.
+The original reports retain the complete command output.
 
 The test reports were captured on the GitHub Actions Ubuntu host `runnervmdxvd2`.
 My lab VM is `cvnp1601-lab`. Original VM terminal screenshots can be added after

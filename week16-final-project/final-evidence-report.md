@@ -35,8 +35,9 @@ need successful runtime evidence; source code alone cannot establish them.
 I included [dark transcript images](README.md#evidence-images) for the project structure,
 initial commit, inventory, ping, playbook, settings, syntax/check mode, both run
 recaps, Docker state/logs/inspection, curl, permissions, README, rollback, Git history,
-and report checklist. Each image identifies its source, and the manifest records
-the source file hash. These are rendered views of the saved evidence. Original
+and report checklist. The main README links each image to its source, and the
+manifest records source file hashes and excerpt details. These are rendered views
+of the saved evidence. Original
 VM terminal screenshots can be added after running the project on `cvnp1601-lab`.
 
 ## Repository tree
