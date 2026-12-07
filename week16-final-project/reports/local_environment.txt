@@ -1,0 +1,30 @@
+Hostname: 949be5bab2b5
+UTC: 2026-12-07T16:21:43Z
+Command: bash -c hostname\;\ date\ -u\ +%FT%TZ\;\ cat\ /etc/os-release\;\ ps\ -p\ 1\ -o\ comm=\;\ command\ -v\ docker\ \|\|\ true\;\ command\ -v\ sudo\ \|\|\ true\;\ ansible\ --version 
+
+949be5bab2b5
+2026-12-07T16:21:43Z
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+codex
+/tmp/week16-python/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+ansible [core 2.19.4]
+  config file = /workspace/scratch/252f00c6e5c2/cvnp1601-portfolio/week16-final-project/ansible.cfg
+  configured module search path = ['/home/agent/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /tmp/week16-python/ansible
+  ansible collection location = /tmp/week16-collections
+  executable location = /tmp/week16-python/bin/ansible
+  python version = 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ] (/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.4 (with libyaml v0.2.6)
+
+Exit status: 0

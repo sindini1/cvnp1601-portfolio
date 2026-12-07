@@ -1,0 +1,12 @@
+Hostname: 949be5bab2b5
+UTC: 2026-12-07T16:21:42Z
+Command: ansible web -i inventory.ini -m ping 
+
+/tmp/week16-python/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+localhost | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+
+Exit status: 0

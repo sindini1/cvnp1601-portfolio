@@ -1,0 +1,30 @@
+Hostname: 949be5bab2b5
+UTC: 2026-12-07T16:21:41Z
+Command: ansible-inventory -i inventory.ini --list 
+
+/tmp/week16-python/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+{
+    "_meta": {
+        "hostvars": {
+            "localhost": {
+                "ansible_connection": "local",
+                "ansible_python_interpreter": "/usr/bin/python3"
+            }
+        },
+        "profile": "inventory_legacy"
+    },
+    "all": {
+        "children": [
+            "ungrouped",
+            "web"
+        ]
+    },
+    "web": {
+        "hosts": [
+            "localhost"
+        ]
+    }
+}
+
+Exit status: 0

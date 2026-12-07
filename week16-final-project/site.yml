@@ -1,3 +1,217 @@
 ---
-# Initial project structure; implementation follows in the next commit.
-[]
+# One host group, explicit settings, and modules that compare the desired state.
+- name: Prepare Docker and deploy the internal support service
+  hosts: web
+  become: true
+  vars_files:
+    - vars.yml
+
+  pre_tasks:
+    - name: Require a supported systemd lab host and an unprivileged host port
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.distribution in ['Ubuntu', 'Debian']
+          - ansible_facts.service_mgr == 'systemd'
+          - host_port | int >= 1024
+          - host_port | int <= 65535
+          - bind_address == '127.0.0.1'
+        fail_msg: Use a Debian or Ubuntu systemd VM; this lab publishes to loopback only.
+
+    - name: Detect an existing Docker installation without changing it
+      ansible.builtin.command:
+        argv: [docker, --version]
+      register: docker_cli
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+  tasks:
+    - name: Install the Python HTTP library used by the Docker modules
+      ansible.builtin.apt:
+        name: [python3-requests, ca-certificates]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install the distribution Docker package on a fresh host
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+      when: docker_cli.rc != 0
+
+    - name: Read available service units for a safe first check-mode run
+      ansible.builtin.service_facts:
+
+    - name: Start Docker now and enable Docker for subsequent boots
+      ansible.builtin.systemd_service:
+        name: docker
+        state: started
+        enabled: true
+      when: not ansible_check_mode or 'docker.service' in ansible_facts.services
+
+    - name: Create the root-owned configuration directory
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Place the read-only NGINX server configuration
+      ansible.builtin.copy:
+        src: files/default.conf
+        dest: "{{ deploy_dir }}/default.conf"
+        owner: root
+        group: root
+        mode: "0644"
+      register: nginx_config
+
+    - name: Explain the dry-run boundary instead of inventing runtime results
+      ansible.builtin.debug:
+        msg: >-
+          Check mode predicts host packages, service settings, and configuration.
+          Volume creation, volume content, Docker reconciliation, and HTTP verification
+          run only in normal mode because a fresh host may have no daemon or volume yet.
+      when: ansible_check_mode
+
+    - name: Deploy and verify against the real Docker daemon
+      when: not ansible_check_mode
+      block:
+        - name: Create the named local volume without deleting existing data
+          community.docker.docker_volume:
+            name: "{{ volume_name }}"
+            driver: local
+            state: present
+
+        - name: Locate the named volume through Docker rather than guessing its path
+          community.docker.docker_volume_info:
+            name: "{{ volume_name }}"
+          register: web_volume
+
+        - name: Allow the unprivileged web process to read the volume directory
+          ansible.builtin.file:
+            path: "{{ web_volume.volume.Mountpoint }}"
+            state: directory
+            owner: root
+            group: root
+            mode: "0755"
+
+        - name: Copy the managed landing page into persistent storage
+          ansible.builtin.copy:
+            src: files/index.html
+            dest: "{{ web_volume.volume.Mountpoint }}/index.html"
+            owner: root
+            group: root
+            mode: "0644"
+
+        - name: Verify the permissions of both files the container will read
+          ansible.builtin.stat:
+            path: "{{ item }}"
+          loop:
+            - "{{ deploy_dir }}/default.conf"
+            - "{{ web_volume.volume.Mountpoint }}/index.html"
+          register: managed_files
+
+        - name: Require root-owned files with read access and no public write permission
+          ansible.builtin.assert:
+            that:
+              - item.stat.uid == 0
+              - item.stat.gid == 0
+              - item.stat.mode == '0644'
+          loop: "{{ managed_files.results }}"
+          loop_control:
+            label: "{{ item.item }}"
+
+        - name: Read the previous container state before any possible replacement
+          community.docker.docker_container_info:
+            name: "{{ container_name }}"
+          register: previous_container
+
+        - name: Predict container changes before performing them
+          community.docker.docker_container: &container_settings
+            name: "{{ container_name }}"
+            image: "{{ container_image }}"
+            state: healthy
+            healthy_wait_timeout: 90
+            pull: missing
+            recreate: "{{ nginx_config.changed }}"
+            restart_policy: unless-stopped
+            user: "101:101"
+            # Bypass image initialization scripts: all configuration is managed here.
+            entrypoint: [nginx]
+            command: [-g, "daemon off;"]
+            published_ports:
+              - "{{ bind_address }}:{{ host_port }}:8080"
+            volumes:
+              - "{{ volume_name }}:/usr/share/nginx/html:ro"
+              - "{{ deploy_dir }}/default.conf:/etc/nginx/conf.d/default.conf:ro"
+            read_only: true
+            tmpfs:
+              - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+            cap_drop: [ALL]
+            security_opts: ["no-new-privileges:true"]
+            memory: 128M
+            cpus: 0.5
+            log_driver: json-file
+            log_options:
+              max-size: 10m
+              max-file: "3"
+            healthcheck:
+              test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/healthz"]
+              interval: 10s
+              timeout: 3s
+              start_period: 5s
+              retries: 3
+          check_mode: true
+          register: container_plan
+
+        - name: Preserve logs and inspect output before changing an existing container
+          when: previous_container.exists and container_plan.changed
+          block:
+            - name: Read timestamped container logs before replacement
+              ansible.builtin.command:
+                argv: [docker, logs, --timestamps, --tail, "100", "{{ container_name }}"]
+              register: previous_logs
+              changed_when: false
+
+            - name: Create a private evidence directory for this deployment
+              ansible.builtin.file:
+                path: "{{ deploy_dir }}/evidence/{{ ansible_facts.date_time.iso8601_basic_short }}"
+                state: directory
+                owner: root
+                group: root
+                mode: "0700"
+
+            - name: Save the previous container configuration before replacement
+              ansible.builtin.copy:
+                content: "{{ previous_container.container | to_nice_json }}\n"
+                dest: "{{ deploy_dir }}/evidence/{{ ansible_facts.date_time.iso8601_basic_short }}/inspect.json"
+                owner: root
+                group: root
+                mode: "0600"
+
+            - name: Save both log streams before replacement
+              ansible.builtin.copy:
+                content: "{{ previous_logs.stdout }}\n{{ previous_logs.stderr }}\n"
+                dest: "{{ deploy_dir }}/evidence/{{ ansible_facts.date_time.iso8601_basic_short }}/container.log"
+                owner: root
+                group: root
+                mode: "0600"
+
+        - name: Reconcile the container and wait for its health check
+          community.docker.docker_container: *container_settings
+
+        - name: Verify HTTP from the host and check the expected page content
+          ansible.builtin.uri:
+            url: "http://{{ bind_address }}:{{ host_port }}/"
+            status_code: 200
+            return_content: true
+          register: page
+          until: page.status == 200
+          retries: 10
+          delay: 2
+
+        - name: Confirm this is the managed page rather than another service
+          ansible.builtin.assert:
+            that:
+              - "'CVNP1601-W16-FINAL' in page.content"

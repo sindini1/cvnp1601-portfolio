@@ -1,0 +1,8 @@
+---
+# Explicit service settings shared by every task. Verification scripts use these defaults.
+container_name: final-web
+container_image: nginxinc/nginx-unprivileged:1.28.0-alpine
+volume_name: final-web-data
+bind_address: 127.0.0.1
+host_port: 8080
+deploy_dir: /opt/cvnp1601-final

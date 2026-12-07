@@ -1,0 +1,54 @@
+CVNP1601 Week 16 evidence report
+Hostname: 949be5bab2b5
+UTC: 2026-12-07T16:23:27Z
+
+FOUND    inventory.ini
+FOUND    site.yml
+FOUND    vars.yml
+FOUND    ansible.cfg
+FOUND    requirements.yml
+FOUND    requirements.txt
+FOUND    files/index.html
+FOUND    files/default.conf
+FOUND    README.md
+FOUND    final-evidence-report.md
+FOUND    week16-diagnosis.md
+FOUND    tech-lead-note.md
+FOUND    troubleshooting-narrative.md
+FOUND    collect-evidence.sh
+FOUND    scripts/capture.sh
+FOUND    scripts/run-project.sh
+FOUND    scripts/verify-runtime.sh
+FOUND    scripts/assert-runtime.py
+FOUND    scripts/render-report.py
+FOUND    scripts/rollback.sh
+FOUND    reports/initial_structure.txt
+FOUND    reports/initial_commit.txt
+MISSING  reports/environment.txt
+MISSING  reports/inventory.txt
+MISSING  reports/ping.txt
+MISSING  reports/syntax_check.txt
+MISSING  reports/check_mode.txt
+MISSING  reports/final_first_run.txt
+MISSING  reports/final_second_run.txt
+MISSING  reports/docker_ps.txt
+MISSING  reports/docker_logs.txt
+MISSING  reports/docker_inspect.txt
+MISSING  reports/docker_inspect.json
+MISSING  reports/docker_image.txt
+MISSING  reports/volume.txt
+MISSING  reports/curl.txt
+MISSING  reports/page.txt
+MISSING  reports/health.txt
+MISSING  reports/docker_service.txt
+MISSING  reports/docker_enabled.txt
+MISSING  reports/permissions.txt
+MISSING  reports/network_before.txt
+MISSING  reports/network_after.txt
+MISSING  reports/runtime_assertions.txt
+FOUND    reports/git_history.txt
+FOUND    reports/git_diff.txt
+FOUND    ../.github/workflows/week16-verify.yml
+
+Missing required files: 22
+Deployment verification: INCOMPLETE — file presence is not proof of a working deployment.

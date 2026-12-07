@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Support | Deployment Status</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #101820; color: #e8f1f5; }
+    main { max-width: 720px; margin: 12vh auto; padding: 32px; }
+    .badge { color: #86efac; font-weight: 650; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; }
+    p { line-height: 1.7; color: #bed0dc; }
+    dl { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; padding: 24px; background: #1a2935; border-radius: 12px; }
+    dt { color: #91a7b7; } dd { margin: 0; }
+    code { color: #a5d8ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">INTERNAL SUPPORT SERVICE</span>
+    <h1>A deployment you can rerun.</h1>
+    <p>This page is served by an unprivileged NGINX container. Ansible manages the host, persistent content, container settings, and verification.</p>
+    <dl>
+      <dt>Project</dt><dd>CVNP1601-W16-FINAL</dd>
+      <dt>Author</dt><dd>Sincere Harvey</dd>
+      <dt>Host access</dt><dd><code>127.0.0.1:8080</code></dd>
+      <dt>Health endpoint</dt><dd><code>/healthz</code></dd>
+    </dl>
+    <p>Serving this page proves an HTTP response. Deployment logs, Docker inspection, and the second Ansible run provide the rest of the evidence.</p>
+  </main>
+</body>
+</html>
