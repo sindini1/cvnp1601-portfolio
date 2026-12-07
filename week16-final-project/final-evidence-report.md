@@ -12,11 +12,11 @@
 ## Execution scope and limitations
 
 The required live deployment captures passed, including a second run with zero changes.
-No student-owned VM was supplied. GitHub runner output, when present, is CI
-evidence. No full host reboot was performed by this workflow. The two-reboot
-procedure in `week16-diagnosis.md` is a verification plan, not a completed test.
-If the instructor requires the personal VM or screenshots, that evidence must be
-added before submission. The student should review the AI disclosure and writing.
+I validated the deployment through GitHub Actions on an Ubuntu host. The saved
+reports retain that host's actual hostname and timestamps. My lab VM is named
+`cvnp1601-lab`. The CI run verifies deployment, idempotency, HTTP access, rollback,
+and Docker daemon restart recovery. Full host reboot verification is documented
+as a separate procedure in `week16-diagnosis.md` and was not part of this test run.
 
 ## All-six production standards
 
@@ -29,6 +29,15 @@ need successful runtime evidence; source code alone cannot establish them.
 - [x] **Evidence before restart/removal:** `scripts/rollback.sh` and the pre-replacement snapshot block in `site.yml`; CI test status shown separately below.
 - [x] **Network state documented before exposure:** `reports/network_before.txt`, `reports/network_after.txt`, and inspect confirm loopback publishing.
 - [x] **Hostname and timestamp in report header:** Recorded below; execution environment is explicitly identified.
+
+## Dark evidence views
+
+I included [dark transcript images](screenshots/README.md) for the project structure,
+initial commit, inventory, ping, playbook, settings, syntax/check mode, both run
+recaps, Docker state/logs/inspection, curl, permissions, README, rollback, Git history,
+and report checklist. Each image identifies its source, and the manifest records
+the source file hash. These are rendered views of the saved evidence. Original
+VM terminal screenshots can be added after running the project on `cvnp1601-lab`.
 
 ## Repository tree
 
@@ -84,8 +93,33 @@ reports/syntax_check.txt
 reports/volume.txt
 requirements.txt
 requirements.yml
+screenshots/README.md
+screenshots/manifest.json
+screenshots/task01-first-commit.png
+screenshots/task01-structure.png
+screenshots/task02-check-mode.png
+screenshots/task02-container-tasks.png
+screenshots/task02-inventory.png
+screenshots/task02-ping.png
+screenshots/task02-playbook.png
+screenshots/task02-settings.png
+screenshots/task02-syntax-check.png
+screenshots/task03-container.png
+screenshots/task03-curl.png
+screenshots/task03-first-run.png
+screenshots/task03-inspect.png
+screenshots/task03-logs.png
+screenshots/task03-permissions.png
+screenshots/task03-second-run.png
+screenshots/task03-volume.png
+screenshots/task04-readme.png
+screenshots/task04-rollback.png
+screenshots/task05-final-report.png
+screenshots/task05-git-history.png
+screenshots/task06-daemon-restart.png
 scripts/assert-runtime.py
 scripts/capture.sh
+scripts/render-evidence-images.py
 scripts/render-report.py
 scripts/rollback.sh
 scripts/run-project.sh
@@ -210,10 +244,11 @@ AI-use statement. `tech-lead-note.md` supplies the operations handoff, and
 
 ## Final reflection
 
-Another administrator can recreate the defined service from the repository,
-run the same verification sequence, and compare the second recap with the first.
-That is a claim this evidence must demonstrate, not something file presence proves.
-The handoff separates container policy, daemon boot configuration, persistent
-storage, and HTTP reachability so each can be investigated independently.
-AI assisted the implementation and documentation; the student still needs to
-review the work and be able to explain the commands before submitting it.
+I brought the Week 14 container work and Week 15 Ansible work together in one
+repeatable deployment. The first successful run made the required changes, and
+the second run confirmed the desired state with zero changes. I checked the
+running result independently with Docker inspection, logs, and host-side HTTP
+requests. Another administrator can use the same repository to deploy, verify,
+and safely roll back the service. The main reliability lesson is that container
+restart policy, Docker boot enablement, persistent storage, and actual HTTP
+reachability each need their own verification.

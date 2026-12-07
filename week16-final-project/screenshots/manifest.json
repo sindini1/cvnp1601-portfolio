@@ -1,0 +1,178 @@
+[
+  {
+    "file": "task01-structure.png",
+    "task": 1,
+    "title": "Task 1 | Initial repository structure",
+    "source": "reports/initial_structure.txt",
+    "selection": "Complete source file",
+    "source_sha256": "62a909741b4403e8108e93bb63c157bbc8a98dfa047228f49c2760d8aaf6a9e2"
+  },
+  {
+    "file": "task01-first-commit.png",
+    "task": 1,
+    "title": "Task 1 | Initial Git commit",
+    "source": "reports/initial_commit.txt",
+    "selection": "Complete source file",
+    "source_sha256": "8f16c53cd77eff159499a34f87d84541b142b9c4204adcd2e46abb4b71f3b60a"
+  },
+  {
+    "file": "task02-inventory.png",
+    "task": 2,
+    "title": "Task 2 | Scoped Ansible inventory",
+    "source": "reports/inventory.txt",
+    "selection": "Complete source file",
+    "source_sha256": "fd5cf0f8c4f46a58d493948726ae71a7fc4c49a920cd3a5187ae5b5a2fa311a7"
+  },
+  {
+    "file": "task02-ping.png",
+    "task": 2,
+    "title": "Task 2 | Ansible ping",
+    "source": "reports/ping.txt",
+    "selection": "Complete source file",
+    "source_sha256": "5400d557b54f03f2a32beee02d13e6556c4c0ffe4a0dc406fd5b106df5f23ac0"
+  },
+  {
+    "file": "task02-playbook.png",
+    "task": 2,
+    "title": "Task 2 | Playbook: prepare the host",
+    "source": "site.yml",
+    "selection": "Source lines 1-75",
+    "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af"
+  },
+  {
+    "file": "task02-container-tasks.png",
+    "task": 2,
+    "title": "Task 2 | Playbook: container settings",
+    "source": "site.yml",
+    "selection": "Source lines 130-172",
+    "source_sha256": "54804a3a313db67922e6eec8ec480e3ab539f8f8e3c6b0539a04d298a93673af"
+  },
+  {
+    "file": "task02-settings.png",
+    "task": 2,
+    "title": "Task 2 | Explicit deployment values",
+    "source": "vars.yml",
+    "selection": "Complete source file",
+    "source_sha256": "f5a668dbd0508795a4e597d5c48811ffb0ae5ea79d596d5f5dd73c11e1c40c4b"
+  },
+  {
+    "file": "task02-syntax-check.png",
+    "task": 2,
+    "title": "Task 2 | Syntax check passed",
+    "source": "reports/syntax_check.txt",
+    "selection": "Complete source file",
+    "source_sha256": "24a5ccf28c96626a5302f868e12a42d38b857ca9f44d9ff2d3c84a7bfdefded1"
+  },
+  {
+    "file": "task02-check-mode.png",
+    "task": 2,
+    "title": "Task 2 | Check mode and its boundaries",
+    "source": "reports/check_mode.txt",
+    "selection": "Complete source file",
+    "source_sha256": "3c110bfcb6265863a42b084c60dcc2d6c0e504240dae9179334bfbe4ab562c85"
+  },
+  {
+    "file": "task03-first-run.png",
+    "task": 3,
+    "title": "Task 3 | First deployment run",
+    "source": "reports/final_first_run.txt",
+    "selection": "Recorded header, final tasks, and recap excerpt",
+    "source_sha256": "316c3ccb9d72480270afd8008fed9da07153859d4da995f9fed50eedf8ef5ef1"
+  },
+  {
+    "file": "task03-second-run.png",
+    "task": 3,
+    "title": "Task 3 | Second run: changed=0",
+    "source": "reports/final_second_run.txt",
+    "selection": "Recorded header, final tasks, and recap excerpt",
+    "source_sha256": "077a84269c31ef241de6897c5eed8e8b762b0f1c1ed3827e461b96643348e223"
+  },
+  {
+    "file": "task03-container.png",
+    "task": 3,
+    "title": "Task 3 | Running container and published port",
+    "source": "reports/docker_ps.txt",
+    "selection": "Complete source file",
+    "source_sha256": "2b3eaad8c9f7b244da6e3ec0be0c94ed1a70b0af6130e29d9a4b30d3a05748b0"
+  },
+  {
+    "file": "task03-logs.png",
+    "task": 3,
+    "title": "Task 3 | Timestamped container logs",
+    "source": "reports/docker_logs.txt",
+    "selection": "Complete source file",
+    "source_sha256": "fe82c63be447a488d68284c403e7ff17739ab118cdfade2bcb11106cfd02a7ad"
+  },
+  {
+    "file": "task03-inspect.png",
+    "task": 3,
+    "title": "Task 3 | Docker inspection",
+    "source": "reports/docker_inspect.json",
+    "selection": "Selected fields from the recorded inspection JSON",
+    "source_sha256": "2b9dff2dd3835ecc4edd527992dede41199b23cb8f7c317b4d38dc900728dcdf"
+  },
+  {
+    "file": "task03-volume.png",
+    "task": 3,
+    "title": "Task 3 | Named persistent volume",
+    "source": "reports/volume.txt",
+    "selection": "Complete source file",
+    "source_sha256": "c11d3bb8709dc3df81be2692ba980bfb5e11f59a21592b1808b8b24302732b08"
+  },
+  {
+    "file": "task03-curl.png",
+    "task": 3,
+    "title": "Task 3 | Host HTTP verification: 200 OK",
+    "source": "reports/curl.txt",
+    "selection": "Complete source file",
+    "source_sha256": "5a7de8acefef5a04ec591179f5785a49d6afd819391407e67809881a2b7aa42b"
+  },
+  {
+    "file": "task03-permissions.png",
+    "task": 3,
+    "title": "Task 3 | File permission verification",
+    "source": "reports/permissions.txt",
+    "selection": "Complete source file",
+    "source_sha256": "21772c7a1551469a1565a68ea42f28ac67b53bd110be13636ed9ed9aa1a8ec05"
+  },
+  {
+    "file": "task04-readme.png",
+    "task": 4,
+    "title": "Task 4 | README and AI tool use statement",
+    "source": "README.md",
+    "selection": "README opening sections",
+    "source_sha256": "a1f2bf8ed168001a4bb4f1cf67c8985b59ee131ca15df7f57c042255e6ef97c0"
+  },
+  {
+    "file": "task04-rollback.png",
+    "task": 4,
+    "title": "Task 4 | Evidence before rollback; retain the volume",
+    "source": "README.md",
+    "selection": "Rollback and restoration section",
+    "source_sha256": "a1f2bf8ed168001a4bb4f1cf67c8985b59ee131ca15df7f57c042255e6ef97c0"
+  },
+  {
+    "file": "task05-git-history.png",
+    "task": 5,
+    "title": "Task 5 | Meaningful Git history",
+    "source": "reports/git_history.txt",
+    "selection": "Complete source file",
+    "source_sha256": "d6a956a48fb4ae9632eccbcba46289a6fa0e21308dded0e6591f24e80dd3f039"
+  },
+  {
+    "file": "task05-final-report.png",
+    "task": 5,
+    "title": "Task 5 | Report header and production standards",
+    "source": "final-evidence-report.md",
+    "selection": "Header, execution scope, and all-six standards checklist",
+    "source_sha256": "7b92283e9523fa6b02270c9ba67ce3ab394c79b58c6f0e242972575bdc90a224"
+  },
+  {
+    "file": "task06-daemon-restart.png",
+    "task": 6,
+    "title": "Additional test | Recovery after Docker restart",
+    "source": "reports/daemon_restart.txt",
+    "selection": "Complete source file",
+    "source_sha256": "b8f0f8701d236339e03ed9655db7d0e01e1937ff83543581ca4d481531d78475"
+  }
+]

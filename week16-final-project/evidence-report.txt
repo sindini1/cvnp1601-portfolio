@@ -1,7 +1,10 @@
 CVNP1601 Week 16 evidence report
-Hostname: runnervmdxvd2
-UTC: 2026-12-07T16:28:23Z
+Hostname: 949be5bab2b5
+UTC: 2026-12-07T16:42:57Z
 
+FOUND    screenshots/README.md
+FOUND    screenshots/manifest.json
+FOUND    scripts/render-evidence-images.py
 FOUND    inventory.ini
 FOUND    site.yml
 FOUND    vars.yml
@@ -49,6 +52,28 @@ FOUND    reports/runtime_assertions.txt
 FOUND    reports/git_history.txt
 FOUND    reports/git_diff.txt
 FOUND    ../.github/workflows/week16-verify.yml
+FOUND    screenshots/task01-first-commit.png
+FOUND    screenshots/task01-structure.png
+FOUND    screenshots/task02-check-mode.png
+FOUND    screenshots/task02-container-tasks.png
+FOUND    screenshots/task02-inventory.png
+FOUND    screenshots/task02-ping.png
+FOUND    screenshots/task02-playbook.png
+FOUND    screenshots/task02-settings.png
+FOUND    screenshots/task02-syntax-check.png
+FOUND    screenshots/task03-container.png
+FOUND    screenshots/task03-curl.png
+FOUND    screenshots/task03-first-run.png
+FOUND    screenshots/task03-inspect.png
+FOUND    screenshots/task03-logs.png
+FOUND    screenshots/task03-permissions.png
+FOUND    screenshots/task03-second-run.png
+FOUND    screenshots/task03-volume.png
+FOUND    screenshots/task04-readme.png
+FOUND    screenshots/task04-rollback.png
+FOUND    screenshots/task05-final-report.png
+FOUND    screenshots/task05-git-history.png
+FOUND    screenshots/task06-daemon-restart.png
 
 Missing required files: 0
 Deployment verification: PASS

@@ -4,7 +4,19 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'week16-final-project/**'
+      - 'week16-final-project/site.yml'
+      - 'week16-final-project/vars.yml'
+      - 'week16-final-project/inventory.ini'
+      - 'week16-final-project/ansible.cfg'
+      - 'week16-final-project/requirements.txt'
+      - 'week16-final-project/requirements.yml'
+      - 'week16-final-project/collect-evidence.sh'
+      - 'week16-final-project/files/**'
+      - 'week16-final-project/scripts/run-project.sh'
+      - 'week16-final-project/scripts/verify-runtime.sh'
+      - 'week16-final-project/scripts/assert-runtime.py'
+      - 'week16-final-project/scripts/rollback.sh'
+      - 'week16-final-project/scripts/capture.sh'
       - '.github/workflows/week16-verify.yml'
 
 # This workflow writes only generated Week 16 evidence back to its current branch.

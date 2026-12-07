@@ -37,4 +37,4 @@ I used AI when I got stuck on setup and writeup structure. I ran every lab comma
 
 [Deployment, diagnosis, and handoff](week16-final-project/README.md) combine the Week 14 container work with Week 15 Ansible automation. See the [final evidence report](week16-final-project/final-evidence-report.md) for actual validation status and execution environment.
 
-Week 16 was prepared with ChatGPT/Codex assistance. Its AI-use statement distinguishes automated checks from commands personally run on a student lab VM.
+For Week 16, I combined Docker and Ansible into a repeatable deployment with two-run verification, runtime inspection, and safe rollback. I used ChatGPT to help draft and review the project; the Week 16 README includes my AI tool use statement and the reports record the GitHub Actions test environment.

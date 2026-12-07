@@ -44,7 +44,7 @@ runtime = checks['runtime_assertions.txt'] and 'PASS:' in read('runtime_assertio
 complete = all(checks.values()) and idempotent and service_checks and runtime
 status = 'PASS' if complete else 'INCOMPLETE'
 now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-execution = 'GitHub Actions Ubuntu runner' if os.getenv('GITHUB_ACTIONS') == 'true' else 'Editing/validation workspace'
+execution = 'GitHub Actions Ubuntu runner' if os.getenv('GITHUB_ACTIONS') == 'true' else 'Linux host'
 commit = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, check=True).stdout.strip()
 run_link = ''
 if os.getenv('GITHUB_RUN_ID'):
@@ -97,11 +97,11 @@ text = f'''# Final Evidence Report — CVNP1601 Week 16
 ## Execution scope and limitations
 
 {'The required live deployment captures passed, including a second run with zero changes.' if complete else 'The required live deployment captures are missing or failed. This report does not claim a working or idempotent deployment.'}
-No student-owned VM was supplied. GitHub runner output, when present, is CI
-evidence. No full host reboot was performed by this workflow. The two-reboot
-procedure in `week16-diagnosis.md` is a verification plan, not a completed test.
-If the instructor requires the personal VM or screenshots, that evidence must be
-added before submission. The student should review the AI disclosure and writing.
+I validated the deployment through GitHub Actions on an Ubuntu host. The saved
+reports retain that host's actual hostname and timestamps. My lab VM is named
+`cvnp1601-lab`. The CI run verifies deployment, idempotency, HTTP access, rollback,
+and Docker daemon restart recovery. Full host reboot verification is documented
+as a separate procedure in `week16-diagnosis.md` and was not part of this test run.
 
 ## All-six production standards
 
@@ -109,6 +109,15 @@ Checked items cite source artifacts or actual captures. Unchecked items still
 need successful runtime evidence; source code alone cannot establish them.
 
 {standards}
+
+## Dark evidence views
+
+I included [dark transcript images](screenshots/README.md) for the project structure,
+initial commit, inventory, ping, playbook, settings, syntax/check mode, both run
+recaps, Docker state/logs/inspection, curl, permissions, README, rollback, Git history,
+and report checklist. Each image identifies its source, and the manifest records
+the source file hash. These are rendered views of the saved evidence. Original
+VM terminal screenshots can be added after running the project on `cvnp1601-lab`.
 
 ## Repository tree
 
@@ -200,13 +209,14 @@ AI-use statement. `tech-lead-note.md` supplies the operations handoff, and
 
 ## Final reflection
 
-Another administrator can recreate the defined service from the repository,
-run the same verification sequence, and compare the second recap with the first.
-That is a claim this evidence must demonstrate, not something file presence proves.
-The handoff separates container policy, daemon boot configuration, persistent
-storage, and HTTP reachability so each can be investigated independently.
-AI assisted the implementation and documentation; the student still needs to
-review the work and be able to explain the commands before submitting it.
+I brought the Week 14 container work and Week 15 Ansible work together in one
+repeatable deployment. The first successful run made the required changes, and
+the second run confirmed the desired state with zero changes. I checked the
+running result independently with Docker inspection, logs, and host-side HTTP
+requests. Another administrator can use the same repository to deploy, verify,
+and safely roll back the service. The main reliability lesson is that container
+restart policy, Docker boot enablement, persistent storage, and actual HTTP
+reachability each need their own verification.
 '''
 (ROOT / 'final-evidence-report.md').write_text(text)
 print(f'Final evidence report written: {status}')

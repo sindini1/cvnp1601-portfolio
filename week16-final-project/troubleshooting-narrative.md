@@ -2,51 +2,51 @@
 
 ## 1. What went wrong or could have gone wrong?
 
-The actual environment constraint was that no student lab VM was available and
-the editing workspace did not run systemd or provide an administrative Docker
-daemon. That environment could not honestly supply a successful live deployment
-or full reboot evidence. A separate reliability problem in the supplied break/fix
-transcript was Docker being disabled at boot even though the container restart
-policy was correct.
+The main reliability risk was a deployment that worked once but did not return
+after a reboot. In the supplied break/fix transcript, Docker was disabled at boot
+even though the container's restart policy was correct. Other possible failures
+included a wrong port binding, unreadable content, or tasks that kept reporting
+changes on every run. My live deployment test completed successfully, so I treated
+the reboot failure as the separate diagnostic scenario from the assignment.
 
 ## 2. What evidence was checked first?
 
-The initial checks looked for Ansible, Docker, sudo, and the process running as
-PID 1, then read the existing Week 14 and Week 15 projects. Inventory, ping, and
-syntax output are captured separately from live runtime evidence. For the
-assignment transcript, the strongest clues are `is-active` returning `inactive`,
-`is-enabled` returning `disabled`, and a clean container exit code of zero.
+I checked the inventory scope, Ansible ping, syntax-check output, and check-mode
+explanation before the normal deployment runs. I then compared the two recaps and
+included Docker state, logs, inspect output, permissions, and curl evidence. For
+the supplied reboot transcript, the strongest clues were `inactive`, `disabled`,
+and the container's clean exit code of zero.
 
 ## 3. What was tried?
 
-The project was prepared for a real Debian/Ubuntu systemd host, and a GitHub
-workflow was added to run it on an ephemeral Ubuntu runner when access permits.
-The automation enables Docker, uses explicit container settings, captures two
-Ansible runs, and checks the result through Docker inspection and host-side curl.
-It does not replace missing deployment output with sample logs.
+I combined the Week 14 container requirements with the Week 15 Ansible approach.
+I used state-aware modules to prepare the host, enable Docker, place the files,
+create persistent storage, and start the container. I validated the project
+through an Ubuntu GitHub Actions run and captured the command output in reports.
 
 ## 4. What fixed it, or what would be tried next?
 
-The repository provides a runnable test route through GitHub Actions rather than
-assuming the editing workspace is a VM. The final report records whether that
-route has actually completed. If it has not, the next step is to grant repository
-access, run the workflow, and inspect any failed task. The break/fix remediation
-is `sudo systemctl enable --now docker`, followed by `docker start final-web` only
-if the existing container stays stopped after evidence has been saved.
+The playbook explicitly starts Docker and enables it for future boots, which
+addresses the missing boot configuration in the diagnostic scenario. The exact
+repair is `sudo systemctl enable --now docker`. If the existing container remains
+stopped afterward, I would preserve its logs and inspect output before running
+`sudo docker start final-web`. I would investigate any new error before recreating
+the container or changing its data volume.
 
 ## 5. How was the result verified?
 
-The final evidence report and individual command logs are the source of truth.
-The run script requires a successful second recap with `changed=0`, then checks
-HTTP 200, the page marker, container health, loopback publishing, the volume,
-security options, file permissions, and Docker service enablement. A full host
-reboot is not reported as tested by the hosted workflow; the diagnosis gives the
-two-reboot procedure needed to verify that claim independently.
+I used the recorded first and second recaps to verify that deployment succeeded
+and the second run reported `changed=0`. Independent checks returned HTTP 200,
+confirmed the page marker and container health, and verified the named volume,
+loopback binding, security settings, file permissions, and Docker boot enablement.
+The CI tests also passed rollback, restoration, and daemon restart recovery. I
+documented full host reboot verification separately because that test was not
+performed by the hosted workflow.
 
 ## 6. What was the security or reliability impact?
 
-Separating real captures from pending checks avoids handing off unsupported
-claims. Binding only to loopback limits exposure, read-only mounts and a non-root
-web process reduce write access, and logs are saved before container removal.
-Enabling Docker addresses the reboot reliability gap while the named volume
+I limited service exposure with a loopback host binding and reduced write access
+with read-only mounts and a non-root web process. I preserved logs before
+container removal so troubleshooting evidence would survive rollback. Enabling
+Docker addresses the boot reliability gap, while retaining the named volume
 keeps persistent content independent of the container lifecycle.

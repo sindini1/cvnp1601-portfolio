@@ -3,6 +3,7 @@
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 required=(
+    screenshots/README.md screenshots/manifest.json scripts/render-evidence-images.py
     inventory.ini site.yml vars.yml ansible.cfg requirements.yml requirements.txt
     files/index.html files/default.conf README.md final-evidence-report.md
     week16-diagnosis.md tech-lead-note.md troubleshooting-narrative.md
@@ -17,6 +18,7 @@ required=(
     reports/network_before.txt reports/network_after.txt reports/runtime_assertions.txt
     reports/git_history.txt reports/git_diff.txt ../.github/workflows/week16-verify.yml
 )
+for visual in screenshots/task*.png; do required+=("$visual"); done
 missing=0
 {
     printf 'CVNP1601 Week 16 evidence report\nHostname: %s\nUTC: %s\n\n' "$(hostname)" "$(date -u +%FT%TZ)"

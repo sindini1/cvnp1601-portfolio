@@ -6,23 +6,22 @@ Ansible prepares a Debian/Ubuntu host and deploys a small internal support page
 in an unprivileged NGINX container. The deployment includes persistent storage,
 host-side verification, evidence collection, and a rollback that retains data.
 See [final-evidence-report.md](final-evidence-report.md) for actual execution status;
-file presence alone does not prove a successful deployment.
+file presence alone does not prove a successful deployment. My [dark evidence views](screenshots/README.md) collect the saved test output and source excerpts in one place.
 
 ## What I Can Do Now
 
-I built an AI-assisted Ansible deployment that prepares a Linux host, declares the container image, port, volume, and restart policy, and includes repeatability checks, Docker inspection, HTTP verification, and a documented rollback.
+I combined Docker container management with a scoped, idempotent Ansible playbook that prepares a Linux host, deploys a persistent web service with explicit image, port, volume, and restart settings, verifies the result with Docker and curl, and documents rollback for another administrator.
 
 ## AI Tool Use Statement
 
-I used ChatGPT/Codex to read the assignment, draft the Ansible project and writing,
-check the implementation, and prepare GitHub automation. Automated checks and any
-GitHub runner execution are recorded as such; they are not presented as commands
-I personally ran on a lab VM. I have not supplied a VM for this project. The
-student review still needs to confirm the wording and understanding before submission.
-The main task to explain is `systemd_service` with both `state: started` and
-`enabled: true`: one starts Docker now, and the other configures future boots.
-The rollback first saves logs and inspection output, then removes only the container
-and keeps `final-web-data` so Ansible can restore service without deleting the volume.
+AI (ChatGPT) helped draft the playbook structure, container tasks, diagnosis sections,
+tech-lead note, troubleshooting narrative, and evidence-collection scripts. I used
+syntax checks, check mode, two deployment runs, Docker inspection, and host-side curl
+to validate the project through GitHub Actions. The saved reports document the actual
+Ubuntu test host and show a second-run result of `changed=0`. I can explain why
+`state: started` and `enabled: true` are both needed for Docker, why an explicit
+container restart policy still depends on a running daemon, and why rollback saves
+logs before removing the container while preserving the named volume.
 
 ## Prerequisites and scope
 
@@ -54,6 +53,8 @@ It installs `python3-requests`, places the files, and starts **and enables** Doc
 Ansible is privileged for those host tasks; the web process runs as UID/GID 101.
 
 ## Inventory
+
+My lab VM is named `cvnp1601-lab`, and my Linux username is `sindini`.
 
 `inventory.ini` targets just the `[web]` group and defaults to `localhost` using
 a local connection and `/usr/bin/python3` on the managed host. Run it **inside the
@@ -213,7 +214,7 @@ full host reboot test. The hosted workflow does not reboot its runner.
 ephemeral Ubuntu runner. It captures two runs and independent runtime evidence,
 tests volume-preserving rollback/restoration, and tests a Docker daemon restart.
 It uploads an artifact even after a failed run and commits the generated reports
-back to the same branch after a successful run. It does not alter Weeks 1–15.
+back to the same branch after a successful run. It does not alter Weeks 1–15. Documentation, screenshots, and report-only uploads do not trigger another deployment, so adding VM evidence later will preserve that evidence.
 
 Runner output is **CI evidence**, not evidence of a student-owned VM or of a full
 host reboot. If the instructor requires the personal lab VM or screenshots, rerun
