@@ -1,0 +1,233 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: ansible-playbook -i inventory.ini site.yml 
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Prepare Docker and deploy the internal support service] ******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Require a supported systemd lab host and an unprivileged host port] ******
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Detect an existing Docker installation without changing it] **************
+ok: [localhost]
+
+TASK [Install the Python HTTP library used by the Docker modules] **************
+ok: [localhost]
+
+TASK [Install the distribution Docker package on a fresh host] *****************
+skipping: [localhost]
+
+TASK [Read available service units for a safe first check-mode run] ************
+ok: [localhost]
+
+TASK [Start Docker now and enable Docker for subsequent boots] *****************
+ok: [localhost]
+
+TASK [Create the root-owned configuration directory] ***************************
+ok: [localhost]
+
+TASK [Place the read-only NGINX server configuration] **************************
+ok: [localhost]
+
+TASK [Explain the dry-run boundary instead of inventing runtime results] *******
+skipping: [localhost]
+
+TASK [Create the named local volume without deleting existing data] ************
+ok: [localhost]
+
+TASK [Locate the named volume through Docker rather than guessing its path] ****
+ok: [localhost]
+
+TASK [Allow the unprivileged web process to read the volume directory] *********
+ok: [localhost]
+
+TASK [Copy the managed landing page into persistent storage] *******************
+ok: [localhost]
+
+TASK [Verify the permissions of both files the container will read] ************
+ok: [localhost] => (item=/opt/cvnp1601-final/default.conf)
+ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html)
+
+TASK [Require root-owned files with read access and no public write permission] ***
+ok: [localhost] => (item=/opt/cvnp1601-final/default.conf) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/opt/cvnp1601-final/default.conf"
+            }
+        },
+        "item": "/opt/cvnp1601-final/default.conf",
+        "stat": {
+            "atime": 1796660863.9719253,
+            "attr_flags": "e",
+            "attributes": [
+                "extents"
+            ],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "5e7e1ea27be07af3486d18ecb9583d0a1cdfe5cc",
+            "ctime": 1796660862.4198372,
+            "dev": 66305,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 4731067,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0644",
+            "mtime": 1796660862.207221,
+            "nlink": 1,
+            "path": "/opt/cvnp1601-final/default.conf",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": true,
+            "roth": true,
+            "rusr": true,
+            "size": 446,
+            "uid": 0,
+            "version": "248020255",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+ok: [localhost] => (item=/var/lib/docker/volumes/final-web-data/_data/index.html) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "/var/lib/docker/volumes/final-web-data/_data/index.html"
+            }
+        },
+        "item": "/var/lib/docker/volumes/final-web-data/_data/index.html",
+        "stat": {
+            "atime": 1796660864.2529411,
+            "attr_flags": "e",
+            "attributes": [
+                "extents"
+            ],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "d062afd4a58fecee44f37fd10b7bdd1572b457a7",
+            "ctime": 1796660863.7629135,
+            "dev": 66305,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 4731075,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/html",
+            "mode": "0644",
+            "mtime": 1796660863.6207795,
+            "nlink": 1,
+            "path": "/var/lib/docker/volumes/final-web-data/_data/index.html",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": true,
+            "roth": true,
+            "rusr": true,
+            "size": 1448,
+            "uid": 0,
+            "version": "3677614191",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+
+TASK [Read the previous container state before any possible replacement] *******
+ok: [localhost]
+
+TASK [Predict container changes before performing them] ************************
+changed: [localhost]
+
+TASK [Read timestamped container logs before replacement] **********************
+skipping: [localhost]
+
+TASK [Create a private evidence directory for this deployment] *****************
+skipping: [localhost]
+
+TASK [Save the previous container configuration before replacement] ************
+skipping: [localhost]
+
+TASK [Save both log streams before replacement] ********************************
+skipping: [localhost]
+
+TASK [Reconcile the container and wait for its health check] *******************
+changed: [localhost]
+
+TASK [Verify HTTP from the host and check the expected page content] ***********
+ok: [localhost]
+
+TASK [Confirm this is the managed page rather than another service] ************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=19   changed=2    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+
+
+Exit status: 0

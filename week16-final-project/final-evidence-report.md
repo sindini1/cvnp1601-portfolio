@@ -1,17 +1,17 @@
 # Final Evidence Report — CVNP1601 Week 16
 
 **Author:** Sincere Harvey  
-**Hostname:** `949be5bab2b5`  
-**UTC timestamp:** 2026-12-07T16:24:54+00:00  
-**Execution environment:** Editing/validation workspace  
-**Source commit:** `2c585a4a8bbda3f1cb2eaae2c6f6b3bc01759f1d`  
-**Deployment evidence status:** **INCOMPLETE**
+**Hostname:** `runnervmdxvd2`  
+**UTC timestamp:** 2026-12-07T16:28:23+00:00  
+**Execution environment:** GitHub Actions Ubuntu runner  
+**Source commit:** `90b8e0981aa97d8df8d66c65b1f836559932c56b`  
+**Deployment evidence status:** **PASS**
 
-
+**Workflow run:** https://github.com/sindini1/cvnp1601-portfolio/actions/runs/47866308689
 
 ## Execution scope and limitations
 
-The required live deployment captures are missing or failed. This report does not claim a working or idempotent deployment.
+The required live deployment captures passed, including a second run with zero changes.
 No student-owned VM was supplied. GitHub runner output, when present, is CI
 evidence. No full host reboot was performed by this workflow. The two-reboot
 procedure in `week16-diagnosis.md` is a verification plan, not a completed test.
@@ -24,10 +24,10 @@ Checked items cite source artifacts or actual captures. Unchecked items still
 need successful runtime evidence; source code alone cannot establish them.
 
 - [x] **Comments and clear task names:** `site.yml`, `vars.yml`, and named capture/rollback steps.
-- [ ] **Least-privilege permissions verified:** `reports/permissions.txt`; UID 101, read-only storage, dropped capabilities in `reports/runtime_assertions.txt`.
-- [ ] **Timestamped logs / saved reports:** Each capture includes hostname, UTC timestamp, command, and exit status; Docker logs use timestamps.
+- [x] **Least-privilege permissions verified:** `reports/permissions.txt`; UID 101, read-only storage, dropped capabilities in `reports/runtime_assertions.txt`.
+- [x] **Timestamped logs / saved reports:** Each capture includes hostname, UTC timestamp, command, and exit status; Docker logs use timestamps.
 - [x] **Evidence before restart/removal:** `scripts/rollback.sh` and the pre-replacement snapshot block in `site.yml`; CI test status shown separately below.
-- [ ] **Network state documented before exposure:** `reports/network_before.txt`, `reports/network_after.txt`, and inspect confirm loopback publishing.
+- [x] **Network state documented before exposure:** `reports/network_before.txt`, `reports/network_after.txt`, and inspect confirm loopback publishing.
 - [x] **Hostname and timestamp in report header:** Recorded below; execution environment is explicitly identified.
 
 ## Repository tree
@@ -43,14 +43,45 @@ files/index.html
 final-evidence-report.md
 inventory.ini
 reports/README.md
+reports/check_mode.txt
+reports/curl.txt
+reports/daemon_restart.txt
+reports/docker_enabled.txt
+reports/docker_image.txt
+reports/docker_inspect.json
+reports/docker_inspect.txt
+reports/docker_logs.txt
+reports/docker_ps.txt
+reports/docker_service.txt
+reports/environment.txt
+reports/final_first_run.txt
+reports/final_second_run.txt
 reports/git_diff.txt
 reports/git_history.txt
+reports/health.txt
 reports/initial_commit.txt
 reports/initial_structure.txt
+reports/inventory.txt
 reports/local_environment.txt
 reports/local_inventory.txt
 reports/local_ping.txt
 reports/local_syntax_check.txt
+reports/network_after.txt
+reports/network_before.txt
+reports/page.txt
+reports/permissions.txt
+reports/ping.txt
+reports/restore_run.txt
+reports/restore_verify.txt
+reports/rollback-20261207T162806-6050/container.log
+reports/rollback-20261207T162806-6050/context.txt
+reports/rollback-20261207T162806-6050/inspect.json
+reports/rollback-20261207T162806-6050/volume-after.json
+reports/rollback-20261207T162806-6050/volume-before.json
+reports/rollback_test.txt
+reports/runtime_assertions.txt
+reports/syntax_check.txt
+reports/volume.txt
 requirements.txt
 requirements.yml
 scripts/assert-runtime.py
@@ -81,39 +112,39 @@ is in both the playbook output and README.
 **First run recap:**
 
 ```text
-NOT CAPTURED
+localhost                  : ok=19   changed=6    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
 ```
 
 **Second run recap:**
 
 ```text
-NOT CAPTURED
+localhost                  : ok=19   changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
 ```
 
-**Second-run zero-change result:** NOT VERIFIED.
+**Second-run zero-change result:** PASS.
 
 | Command capture | Result |
 | --- | --- |
-| [inventory.txt](reports/inventory.txt) | MISSING / FAILED |
-| [ping.txt](reports/ping.txt) | MISSING / FAILED |
-| [syntax_check.txt](reports/syntax_check.txt) | MISSING / FAILED |
-| [check_mode.txt](reports/check_mode.txt) | MISSING / FAILED |
-| [final_first_run.txt](reports/final_first_run.txt) | MISSING / FAILED |
-| [final_second_run.txt](reports/final_second_run.txt) | MISSING / FAILED |
-| [docker_ps.txt](reports/docker_ps.txt) | MISSING / FAILED |
-| [docker_logs.txt](reports/docker_logs.txt) | MISSING / FAILED |
-| [docker_inspect.txt](reports/docker_inspect.txt) | MISSING / FAILED |
-| [docker_image.txt](reports/docker_image.txt) | MISSING / FAILED |
-| [volume.txt](reports/volume.txt) | MISSING / FAILED |
-| [curl.txt](reports/curl.txt) | MISSING / FAILED |
-| [page.txt](reports/page.txt) | MISSING / FAILED |
-| [health.txt](reports/health.txt) | MISSING / FAILED |
-| [docker_service.txt](reports/docker_service.txt) | MISSING / FAILED |
-| [docker_enabled.txt](reports/docker_enabled.txt) | MISSING / FAILED |
-| [permissions.txt](reports/permissions.txt) | MISSING / FAILED |
-| [network_before.txt](reports/network_before.txt) | MISSING / FAILED |
-| [network_after.txt](reports/network_after.txt) | MISSING / FAILED |
-| [runtime_assertions.txt](reports/runtime_assertions.txt) | MISSING / FAILED |
+| [inventory.txt](reports/inventory.txt) | PASS |
+| [ping.txt](reports/ping.txt) | PASS |
+| [syntax_check.txt](reports/syntax_check.txt) | PASS |
+| [check_mode.txt](reports/check_mode.txt) | PASS |
+| [final_first_run.txt](reports/final_first_run.txt) | PASS |
+| [final_second_run.txt](reports/final_second_run.txt) | PASS |
+| [docker_ps.txt](reports/docker_ps.txt) | PASS |
+| [docker_logs.txt](reports/docker_logs.txt) | PASS |
+| [docker_inspect.txt](reports/docker_inspect.txt) | PASS |
+| [docker_image.txt](reports/docker_image.txt) | PASS |
+| [volume.txt](reports/volume.txt) | PASS |
+| [curl.txt](reports/curl.txt) | PASS |
+| [page.txt](reports/page.txt) | PASS |
+| [health.txt](reports/health.txt) | PASS |
+| [docker_service.txt](reports/docker_service.txt) | PASS |
+| [docker_enabled.txt](reports/docker_enabled.txt) | PASS |
+| [permissions.txt](reports/permissions.txt) | PASS |
+| [network_before.txt](reports/network_before.txt) | PASS |
+| [network_after.txt](reports/network_after.txt) | PASS |
+| [runtime_assertions.txt](reports/runtime_assertions.txt) | PASS |
 
 ### Local validation captures
 
@@ -126,7 +157,12 @@ These local checks do not substitute for live deployment output.
 
 ## Docker evidence and host HTTP verification
 
-Live Docker inspection has not been captured.
+- Container: `/final-web`; image reference: `nginxinc/nginx-unprivileged:1.28.0-alpine`.
+- Image ID: `sha256:4a0915357175dbe21d4a8a05fd0438580f6dbb950011b8f3e6495551ab22408f`.
+- Running: `True`; health: `healthy`.
+- Restart policy: `unless-stopped`.
+- Ports: `{"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8080"}]}`.
+- Complete mount and security settings: [Docker inspection](reports/docker_inspect.json).
 
 Host HTTP evidence is in `reports/curl.txt` and `reports/page.txt`.
 The check requires HTTP 200 and the marker `CVNP1601-W16-FINAL`, so a response
@@ -143,10 +179,10 @@ Source instructions are in the README's **Rollback and restoration** section.
 
 Additional CI checks, distinct from the required two normal runs:
 
-- `rollback_test.txt`: NOT VERIFIED
-- `restore_run.txt`: NOT VERIFIED
-- `restore_verify.txt`: NOT VERIFIED
-- `daemon_restart.txt`: NOT VERIFIED
+- `rollback_test.txt`: PASS
+- `restore_run.txt`: PASS
+- `restore_verify.txt`: PASS
+- `daemon_restart.txt`: PASS
 
 A daemon restart is not a host reboot. Actual host boot persistence remains
 unverified until the diagnosis procedure is run on a suitable VM.

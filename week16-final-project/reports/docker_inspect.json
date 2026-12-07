@@ -1,0 +1,302 @@
+[
+    {
+        "Id": "f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8",
+        "Created": "2026-12-07T16:27:48.315686378Z",
+        "Path": "nginx",
+        "Args": [
+            "-g",
+            "daemon off;"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 4614,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-07T16:27:48.339121201Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-07T16:27:53.476109856Z",
+                        "End": "2026-12-07T16:27:53.500401257Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-07T16:28:03.50132716Z",
+                        "End": "2026-12-07T16:28:03.526689326Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:4a0915357175dbe21d4a8a05fd0438580f6dbb950011b8f3e6495551ab22408f",
+        "ResolvConfPath": "/var/lib/docker/containers/f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8/hostname",
+        "HostsPath": "/var/lib/docker/containers/f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8/hosts",
+        "LogPath": "/var/lib/docker/containers/f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8/f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8-json.log",
+        "Name": "/final-web",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "final-web-data:/usr/share/nginx/html:ro",
+                "/opt/cvnp1601-final/default.conf:/etc/nginx/conf.d/default.conf:ro"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "3",
+                    "max-size": "10m"
+                }
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "8080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "8080"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": "rw,noexec,nosuid,size=16m,mode=1777"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 134217728,
+            "NanoCpus": 500000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 268435456,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "f53cf00a1cb02d109b4dd9112d2845992338cab086c1e561583bc9a27ea716b8",
+                "LowerDir": "/var/lib/docker/overlay2/1911781d01fbec187529780a0dc77c84e406962944ecbd471dbd2d588bdf60c1-init/diff:/var/lib/docker/overlay2/db313d5c95943bf6ae6de221a572377ba22d73d7f372655342bb5ad3b743f881/diff:/var/lib/docker/overlay2/3b32acef4f554270e53a6312f9bf761a4b69360056889bb49cd0a480411d9999/diff:/var/lib/docker/overlay2/367b858474bd9c79e18c55278a1da9a48342bdaa4a7b1a4d49e4a5c236442637/diff:/var/lib/docker/overlay2/8ba57dffa8dfb997c0b388e507dec9f140c26176912e3c4a87382962a51cc831/diff:/var/lib/docker/overlay2/ce38ab576c48a9618f8f3d4269c9e3cacbe3300b885521369e417f065206e785/diff:/var/lib/docker/overlay2/fd980cb406a053984df00a18f69d1b1a40b4f170b1a118e980ffd6ceeff382bd/diff:/var/lib/docker/overlay2/d9228778bc98f94b3c009b5342c6ab0a5d9f110fada253043ea7613231b4e93d/diff:/var/lib/docker/overlay2/58ccb1d7eef2bc214daa9f4b064765ddebacfc6eaaebef4ec65501e4bfcb9667/diff:/var/lib/docker/overlay2/d94ae4421e15bde85361bcdb4b8a2dd2f61c1fb512577641cd38f4bbf356c653/diff",
+                "MergedDir": "/var/lib/docker/overlay2/1911781d01fbec187529780a0dc77c84e406962944ecbd471dbd2d588bdf60c1/merged",
+                "UpperDir": "/var/lib/docker/overlay2/1911781d01fbec187529780a0dc77c84e406962944ecbd471dbd2d588bdf60c1/diff",
+                "WorkDir": "/var/lib/docker/overlay2/1911781d01fbec187529780a0dc77c84e406962944ecbd471dbd2d588bdf60c1/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "final-web-data",
+                "Source": "/var/lib/docker/volumes/final-web-data/_data",
+                "Destination": "/usr/share/nginx/html",
+                "Driver": "local",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": ""
+            },
+            {
+                "Type": "bind",
+                "Source": "/opt/cvnp1601-final/default.conf",
+                "Destination": "/etc/nginx/conf.d/default.conf",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "f53cf00a1cb0",
+            "Domainname": "",
+            "User": "101:101",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.28.0",
+                "PKG_RELEASE=1",
+                "DYNPKG_RELEASE=1",
+                "NJS_VERSION=0.8.10",
+                "NJS_RELEASE=1"
+            ],
+            "Cmd": [
+                "-g",
+                "daemon off;"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "wget",
+                    "-q",
+                    "-O",
+                    "/dev/null",
+                    "http://127.0.0.1:8080/healthz"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 5000000000,
+                "Retries": 3
+            },
+            "Image": "nginxinc/nginx-unprivileged:1.28.0-alpine",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "nginx"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+                "org.opencontainers.image.created": "2026-01-26T01:42:19.722Z",
+                "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "eb142eabcc0a3e282aea6f1e5592cfe773e86321",
+                "org.opencontainers.image.source": "https://github.com/nginx/docker-nginx-unprivileged",
+                "org.opencontainers.image.title": "docker-nginx-unprivileged",
+                "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+                "org.opencontainers.image.version": "1.28.0-alpine"
+            },
+            "StopSignal": "SIGQUIT"
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "ffe6ae458124eeb70b7900e8e6bfee097a412ad22b410c674fbf9e220ee1c408",
+            "SandboxKey": "/var/run/docker/netns/ffe6ae458124",
+            "Ports": {
+                "8080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "8080"
+                    }
+                ]
+            },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "ae7eef0abed048b95b75b2c8caf9cee3504bb7a6ba28b7a0a9bd4173a0521ccc",
+            "Gateway": "172.17.0.1",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "172.17.0.2",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "MacAddress": "e6:34:f5:89:8e:32",
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "e6:34:f5:89:8e:32",
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "96fd1c25dcac6fc38d2ae8176038174fa6b41416982093d0e8377dbff0edc757",
+                    "EndpointID": "ae7eef0abed048b95b75b2c8caf9cee3504bb7a6ba28b7a0a9bd4173a0521ccc",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,33 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:27:17Z
+Command: bash -c hostname\;\ date\ -u\ +%FT%TZ\;\ cat\ /etc/os-release\;\ cat\ /proc/sys/kernel/random/boot_id\;\ ansible\ --version 
+
+runnervmdxvd2
+2026-12-07T16:27:17Z
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+5fe2ae40-a5b9-442a-8d5c-85a0a63c857f
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+ansible [core 2.19.4]
+  config file = /home/runner/work/cvnp1601-portfolio/cvnp1601-portfolio/week16-final-project/ansible.cfg
+  configured module search path = ['/home/runner/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible
+  ansible collection location = /home/runner/.ansible/collections:/usr/share/ansible/collections
+  executable location = /opt/hostedtoolcache/Python/3.12.16/x64/bin/ansible
+  python version = 3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0] (/opt/hostedtoolcache/Python/3.12.16/x64/bin/python)
+  jinja version = 3.1.6
+  pyyaml version = 6.0.4 (with libyaml v0.2.6)
+
+Exit status: 0

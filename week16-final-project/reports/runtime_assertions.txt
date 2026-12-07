@@ -1,0 +1,8 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: python3 scripts/assert-runtime.py 
+
+PASS: running, healthy, non-root, restart policy, read-only filesystem, dropped capabilities,
+no-new-privileges, loopback-only port, persistent read-only volume, and expected page content.
+
+Exit status: 0

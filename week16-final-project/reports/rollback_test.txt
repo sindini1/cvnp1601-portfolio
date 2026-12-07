@@ -1,0 +1,10 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: bash scripts/rollback.sh 
+
+final-web
+final-web
+Preserved logs, configuration, and final-web-data. Evidence: reports/rollback-20261207T162806-6050
+Restore: ansible-playbook -i inventory.ini site.yml
+
+Exit status: 0

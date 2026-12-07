@@ -1,0 +1,7 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: curl --fail --show-error --silent http://127.0.0.1:8080/healthz 
+
+ok
+
+Exit status: 0

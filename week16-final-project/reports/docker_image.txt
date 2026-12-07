@@ -1,0 +1,98 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: sudo -n docker image inspect nginxinc/nginx-unprivileged:1.28.0-alpine 
+
+[
+    {
+        "Id": "sha256:4a0915357175dbe21d4a8a05fd0438580f6dbb950011b8f3e6495551ab22408f",
+        "RepoTags": [
+            "nginxinc/nginx-unprivileged:1.28.0-alpine"
+        ],
+        "RepoDigests": [
+            "nginxinc/nginx-unprivileged@sha256:c97ff0bf7cbae369953c6da1232ec14ad9f971d66360c5698db0856a4cd657a0"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-01-26T01:42:29.965251424Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "101",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.28.0",
+                "PKG_RELEASE=1",
+                "DYNPKG_RELEASE=1",
+                "NJS_VERSION=0.8.10",
+                "NJS_RELEASE=1"
+            ],
+            "Cmd": [
+                "nginx",
+                "-g",
+                "daemon off;"
+            ],
+            "ArgsEscaped": true,
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/docker-entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+                "org.opencontainers.image.created": "2026-01-26T01:42:19.722Z",
+                "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+                "org.opencontainers.image.licenses": "Apache-2.0",
+                "org.opencontainers.image.revision": "eb142eabcc0a3e282aea6f1e5592cfe773e86321",
+                "org.opencontainers.image.source": "https://github.com/nginx/docker-nginx-unprivileged",
+                "org.opencontainers.image.title": "docker-nginx-unprivileged",
+                "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+                "org.opencontainers.image.version": "1.28.0-alpine"
+            },
+            "StopSignal": "SIGQUIT"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 48269757,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/3b32acef4f554270e53a6312f9bf761a4b69360056889bb49cd0a480411d9999/diff:/var/lib/docker/overlay2/367b858474bd9c79e18c55278a1da9a48342bdaa4a7b1a4d49e4a5c236442637/diff:/var/lib/docker/overlay2/8ba57dffa8dfb997c0b388e507dec9f140c26176912e3c4a87382962a51cc831/diff:/var/lib/docker/overlay2/ce38ab576c48a9618f8f3d4269c9e3cacbe3300b885521369e417f065206e785/diff:/var/lib/docker/overlay2/fd980cb406a053984df00a18f69d1b1a40b4f170b1a118e980ffd6ceeff382bd/diff:/var/lib/docker/overlay2/d9228778bc98f94b3c009b5342c6ab0a5d9f110fada253043ea7613231b4e93d/diff:/var/lib/docker/overlay2/58ccb1d7eef2bc214daa9f4b064765ddebacfc6eaaebef4ec65501e4bfcb9667/diff:/var/lib/docker/overlay2/d94ae4421e15bde85361bcdb4b8a2dd2f61c1fb512577641cd38f4bbf356c653/diff",
+                "MergedDir": "/var/lib/docker/overlay2/db313d5c95943bf6ae6de221a572377ba22d73d7f372655342bb5ad3b743f881/merged",
+                "UpperDir": "/var/lib/docker/overlay2/db313d5c95943bf6ae6de221a572377ba22d73d7f372655342bb5ad3b743f881/diff",
+                "WorkDir": "/var/lib/docker/overlay2/db313d5c95943bf6ae6de221a572377ba22d73d7f372655342bb5ad3b743f881/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:922ec217407c0fd31cb18b46090bf62e439fb53ecd01f09406d62e25a906e09b",
+                "sha256:0e19dcbccb67aac577319dce0190e9b7029fdd59fa335c735542dc8eb9b72fd3",
+                "sha256:79c8f842099283e9a504808c658818bbc63dc237424d91522e3e9327ad4cdf5c",
+                "sha256:8771405cd03dd8832f4f42d93849a5e63a0994af5dadadfc21e7a80195dd3d29",
+                "sha256:aa3ec426a496bd76f30ec830aae4e5adcb825e47facc4072d84cbfb26ceeae9e",
+                "sha256:d7deb9772f64c1c24c07f260c7da716a1ee1d58067f06cd88e8302f05bfff64f",
+                "sha256:4f2b4173013a21bedf74751ea92ccfc01006211889abda3cfcd4bb58223d3131",
+                "sha256:b0d8fc3ff2a6eabc49fc8c869b58cfa6e442025d0075c8cf998634ecf72f661a",
+                "sha256:e1d2cbc7a61f7120378e16cbd0b888951f23f47d7cda7d395f046e7533446e1d"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]
+
+Exit status: 0

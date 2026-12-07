@@ -1,0 +1,16 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: curl --fail --show-error --silent --head http://127.0.0.1:8080/ 
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Mon, 07 Dec 2026 16:28:06 GMT
+Content-Type: text/html
+Content-Length: 1448
+Last-Modified: Mon, 07 Dec 2026 16:27:43 GMT
+Connection: keep-alive
+ETag: "6b16de7f-5a8"
+Accept-Ranges: bytes
+
+
+Exit status: 0

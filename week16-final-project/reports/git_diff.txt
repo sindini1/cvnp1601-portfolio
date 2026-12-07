@@ -1,5 +1,5 @@
-Hostname: 949be5bab2b5
-UTC: 2026-12-07T16:23:26Z
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
 Command: git diff --stat HEAD~1..HEAD 
 
  .github/workflows/week16-verify.yml                | 101 +++++++++
@@ -10,7 +10,9 @@ Command: git diff --stat HEAD~1..HEAD
  week16-final-project/evidence-report.txt           |  54 +++++
  week16-final-project/files/default.conf            |  21 ++
  week16-final-project/files/index.html              |  33 +++
- week16-final-project/final-evidence-report.md      | 179 ++++++++++++++++
+ week16-final-project/final-evidence-report.md      | 183 ++++++++++++++++
+ week16-final-project/reports/git_diff.txt          |  35 ++++
+ week16-final-project/reports/git_history.txt       |  14 ++
  week16-final-project/reports/initial_commit.txt    |  13 ++
  week16-final-project/reports/initial_structure.txt |  11 +
  week16-final-project/reports/local_environment.txt |  30 +++
@@ -30,6 +32,6 @@ Command: git diff --stat HEAD~1..HEAD
  week16-final-project/troubleshooting-narrative.md  |  52 +++++
  week16-final-project/vars.yml                      |   8 +
  week16-final-project/week16-diagnosis.md           | 120 +++++++++++
- 28 files changed, 1517 insertions(+), 3 deletions(-)
+ 30 files changed, 1570 insertions(+), 3 deletions(-)
 
 Exit status: 0

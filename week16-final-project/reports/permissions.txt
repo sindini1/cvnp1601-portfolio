@@ -1,0 +1,10 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: sudo -n stat -c %a\ %U:%G\ %n /opt/cvnp1601-final /opt/cvnp1601-final/default.conf /var/lib/docker/volumes/final-web-data/_data /var/lib/docker/volumes/final-web-data/_data/index.html 
+
+755 root:root /opt/cvnp1601-final
+644 root:root /opt/cvnp1601-final/default.conf
+755 root:root /var/lib/docker/volumes/final-web-data/_data
+644 root:root /var/lib/docker/volumes/final-web-data/_data/index.html
+
+Exit status: 0

@@ -1,0 +1,7 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:28:06Z
+Command: systemctl is-enabled docker 
+
+enabled
+
+Exit status: 0

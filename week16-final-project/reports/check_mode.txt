@@ -1,0 +1,94 @@
+Hostname: runnervmdxvd2
+UTC: 2026-12-07T16:27:19Z
+Command: ansible-playbook -i inventory.ini site.yml --check 
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+
+PLAY [Prepare Docker and deploy the internal support service] ******************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Require a supported systemd lab host and an unprivileged host port] ******
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Detect an existing Docker installation without changing it] **************
+ok: [localhost]
+
+TASK [Install the Python HTTP library used by the Docker modules] **************
+ok: [localhost]
+
+TASK [Install the distribution Docker package on a fresh host] *****************
+skipping: [localhost]
+
+TASK [Read available service units for a safe first check-mode run] ************
+ok: [localhost]
+
+TASK [Start Docker now and enable Docker for subsequent boots] *****************
+ok: [localhost]
+
+TASK [Create the root-owned configuration directory] ***************************
+changed: [localhost]
+
+TASK [Place the read-only NGINX server configuration] **************************
+changed: [localhost]
+
+TASK [Explain the dry-run boundary instead of inventing runtime results] *******
+ok: [localhost] => {
+    "msg": "Check mode predicts host packages, service settings, and configuration. Volume creation, volume content, Docker reconciliation, and HTTP verification run only in normal mode because a fresh host may have no daemon or volume yet."
+}
+
+TASK [Create the named local volume without deleting existing data] ************
+skipping: [localhost]
+
+TASK [Locate the named volume through Docker rather than guessing its path] ****
+skipping: [localhost]
+
+TASK [Allow the unprivileged web process to read the volume directory] *********
+skipping: [localhost]
+
+TASK [Copy the managed landing page into persistent storage] *******************
+skipping: [localhost]
+
+TASK [Verify the permissions of both files the container will read] ************
+skipping: [localhost]
+
+TASK [Require root-owned files with read access and no public write permission] ***
+skipping: [localhost]
+
+TASK [Read the previous container state before any possible replacement] *******
+skipping: [localhost]
+
+TASK [Predict container changes before performing them] ************************
+skipping: [localhost]
+
+TASK [Read timestamped container logs before replacement] **********************
+skipping: [localhost]
+
+TASK [Create a private evidence directory for this deployment] *****************
+skipping: [localhost]
+
+TASK [Save the previous container configuration before replacement] ************
+skipping: [localhost]
+
+TASK [Save both log streams before replacement] ********************************
+skipping: [localhost]
+
+TASK [Reconcile the container and wait for its health check] *******************
+skipping: [localhost]
+
+TASK [Verify HTTP from the host and check the expected page content] ***********
+skipping: [localhost]
+
+TASK [Confirm this is the managed page rather than another service] ************
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=9    changed=2    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+
+
+Exit status: 0
