@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'screenshots'
 OUT.mkdir(exist_ok=True)
 font_paths = [
-    '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',
     '/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf',
+    '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',
 ]
 font_path = next((p for p in font_paths if Path(p).exists()), None)
-FONT = ImageFont.truetype(font_path, 19) if font_path else ImageFont.load_default(size=19)
-TITLE = ImageFont.truetype(font_path, 25) if font_path else ImageFont.load_default(size=25)
-SMALL = ImageFont.truetype(font_path, 16) if font_path else ImageFont.load_default(size=16)
-WIDTH, PAD, LINE = 1440, 30, 28
+FONT = ImageFont.truetype(font_path, 15) if font_path else ImageFont.load_default(size=15)
+# Match the supplied Windows Terminal examples: compact gray text on black.
+WIDTH, PAD, LINE = 1113, 6, 19
+COLUMNS = int((WIDTH - 2 * PAD) / FONT.getlength('M'))
 views = []
 
 
@@ -32,26 +32,17 @@ def content(source):
 def draw_view(name, task, title, source, text=None, selection='Complete source file'):
     value = content(source) if text is None else text
     lines = []
-    for line in value.expandtabs(4).splitlines():
-        lines.extend(textwrap.wrap(line, width=116, replace_whitespace=False,
+    header = [f'# {title}', f'# Source: {source}',
+              f'# Rendered evidence view | {selection}', '']
+    for line in header + value.expandtabs(4).splitlines():
+        lines.extend(textwrap.wrap(line, width=COLUMNS, replace_whitespace=False,
                                    drop_whitespace=False) or [''])
-    height = 172 + LINE * len(lines)
-    im = Image.new('RGB', (WIDTH, height), '#101010')
+    height = max(200, 2 * PAD + LINE * len(lines))
+    im = Image.new('RGB', (WIDTH, height), '#0c0c0c')
     draw = ImageDraw.Draw(im)
-    draw.rectangle((0, 0, WIDTH, 120), fill='#1c1c1c')
-    draw.text((PAD, 16), title, font=TITLE, fill='#8ae234')
-    draw.text((PAD, 54), f'Source: {source}', font=SMALL, fill='#c6c6c6')
-    draw.text((PAD, 83), f'Rendered evidence view | {selection}', font=SMALL, fill='#929292')
-    y = 137
+    y = PAD
     for line in lines:
-        color = '#d7d7d7'
-        if line.startswith(('Hostname:', 'UTC:', 'Command:', 'PLAY ', 'TASK ', '##', '# ')):
-            color = '#8ae234'
-        elif line.startswith(('ok:', 'changed:', 'localhost ', 'PASS:', 'HTTP/', 'Exit status: 0')):
-            color = '#b8ed92'
-        elif line.startswith('... ['):
-            color = '#929292'
-        draw.text((PAD, y), line, font=FONT, fill=color)
+        draw.text((PAD, y), line, font=FONT, fill='#cccccc')
         y += LINE
     # Indexed PNG keeps the evidence text readable and the files small.
     im.quantize(colors=128).save(OUT / name, optimize=True)
@@ -104,40 +95,6 @@ draw_view('task05-final-report.png', 5, 'Task 5 | Report header and production s
           report.split('## Repository tree')[0], 'Header, execution scope, and all-six standards checklist')
 draw_view('task06-daemon-restart.png', 6, 'Additional test | Recovery after Docker restart', 'reports/daemon_restart.txt')
 
-rows = '\n'.join(f"| {v['task']} | [{v['title']}]({v['file']}) | [{v['source']}](../{v['source']}) | {v['selection']} |" for v in views)
-capture_host = content('reports/environment.txt').splitlines()[0].removeprefix('Hostname: ')
-capture_kind = 'GitHub Actions Ubuntu host' if '**Execution environment:** GitHub Actions' in report else 'deployment host'
-index = f'''# Week 16 — Dark Evidence Views
-
-I included these dark transcript views so the deployment evidence is easy to read.
-They are rendered from the saved reports and source files. Each image identifies
-its source and labels any excerpt or
-selected JSON fields. The original text reports retain the complete command output.
-These are transcript images; original terminal screenshots are a separate capture type.
-
-The deployment reports were captured on the {capture_kind}
-`{capture_host}`. My lab VM is `cvnp1601-lab`; these images keep the actual test-host
-identity. Original VM terminal screenshots can be added after running the project there.
-
-| Task | Evidence image | Original source | View |
-| --- | --- | --- | --- |
-{rows}
-
-## Regenerate from a new real run
-
-After collecting fresh reports on the deployment host, install the optional
-image-rendering dependency and recreate these views:
-
-```bash
-python -m pip install Pillow
-python3 scripts/render-evidence-images.py
-```
-
-This does not execute a deployment or change the saved logs. The view for Task 6
-shows the additional daemon restart test; the required four-part reboot diagnosis
-is in [week16-diagnosis.md](../week16-diagnosis.md).
-'''
-(OUT / 'README.md').write_text(index)
 (OUT / 'manifest.json').write_text(json.dumps(views, indent=2) + '\n')
 for item in views:
     p = OUT / item['file']

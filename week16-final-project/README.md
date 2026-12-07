@@ -6,7 +6,7 @@ Ansible prepares a Debian/Ubuntu host and deploys a small internal support page
 in an unprivileged NGINX container. The deployment includes persistent storage,
 host-side verification, evidence collection, and a rollback that retains data.
 See [final-evidence-report.md](final-evidence-report.md) for actual execution status;
-file presence alone does not prove a successful deployment. My [dark evidence views](screenshots/README.md) collect the saved test output and source excerpts in one place.
+file presence alone does not prove a successful deployment. My [dark evidence views](#evidence-images) collect the saved test output and source excerpts in one place.
 
 ## What I Can Do Now
 
@@ -232,3 +232,48 @@ Brightspace submission is a separate student action.
 - [Ansible systemd service module](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/systemd_service_module.html)
 - [Docker restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/)
 - [Unprivileged NGINX image source](https://github.com/nginx/docker-nginx-unprivileged)
+
+## Evidence images
+
+I formatted these views to match my Windows Terminal examples: black background,
+compact gray monospace text, and tight spacing. They are rendered from the saved
+reports and source files. Each image identifies its source and labels excerpts or
+selected JSON fields. The original reports retain the complete command output.
+
+The test reports were captured on the GitHub Actions Ubuntu host `runnervmdxvd2`.
+My lab VM is `cvnp1601-lab`. Original VM terminal screenshots can be added after
+running the project there.
+
+| Task | Evidence image | Original source |
+| --- | --- | --- |
+| 1 | [Task 1 | Initial repository structure](screenshots/task01-structure.png) | [reports/initial_structure.txt](reports/initial_structure.txt) |
+| 1 | [Task 1 | Initial Git commit](screenshots/task01-first-commit.png) | [reports/initial_commit.txt](reports/initial_commit.txt) |
+| 2 | [Task 2 | Scoped Ansible inventory](screenshots/task02-inventory.png) | [reports/inventory.txt](reports/inventory.txt) |
+| 2 | [Task 2 | Ansible ping](screenshots/task02-ping.png) | [reports/ping.txt](reports/ping.txt) |
+| 2 | [Task 2 | Playbook: prepare the host](screenshots/task02-playbook.png) | [site.yml](site.yml) |
+| 2 | [Task 2 | Playbook: container settings](screenshots/task02-container-tasks.png) | [site.yml](site.yml) |
+| 2 | [Task 2 | Explicit deployment values](screenshots/task02-settings.png) | [vars.yml](vars.yml) |
+| 2 | [Task 2 | Syntax check passed](screenshots/task02-syntax-check.png) | [reports/syntax_check.txt](reports/syntax_check.txt) |
+| 2 | [Task 2 | Check mode and its boundaries](screenshots/task02-check-mode.png) | [reports/check_mode.txt](reports/check_mode.txt) |
+| 3 | [Task 3 | First deployment run](screenshots/task03-first-run.png) | [reports/final_first_run.txt](reports/final_first_run.txt) |
+| 3 | [Task 3 | Second run: changed=0](screenshots/task03-second-run.png) | [reports/final_second_run.txt](reports/final_second_run.txt) |
+| 3 | [Task 3 | Running container and published port](screenshots/task03-container.png) | [reports/docker_ps.txt](reports/docker_ps.txt) |
+| 3 | [Task 3 | Timestamped container logs](screenshots/task03-logs.png) | [reports/docker_logs.txt](reports/docker_logs.txt) |
+| 3 | [Task 3 | Docker inspection](screenshots/task03-inspect.png) | [reports/docker_inspect.json](reports/docker_inspect.json) |
+| 3 | [Task 3 | Named persistent volume](screenshots/task03-volume.png) | [reports/volume.txt](reports/volume.txt) |
+| 3 | [Task 3 | Host HTTP verification: 200 OK](screenshots/task03-curl.png) | [reports/curl.txt](reports/curl.txt) |
+| 3 | [Task 3 | File permission verification](screenshots/task03-permissions.png) | [reports/permissions.txt](reports/permissions.txt) |
+| 4 | [Task 4 | README and AI tool use statement](screenshots/task04-readme.png) | [README.md](README.md) |
+| 4 | [Task 4 | Evidence before rollback; retain the volume](screenshots/task04-rollback.png) | [README.md](README.md) |
+| 5 | [Task 5 | Meaningful Git history](screenshots/task05-git-history.png) | [reports/git_history.txt](reports/git_history.txt) |
+| 5 | [Task 5 | Report header and production standards](screenshots/task05-final-report.png) | [final-evidence-report.md](final-evidence-report.md) |
+| 6 | [Additional test | Recovery after Docker restart](screenshots/task06-daemon-restart.png) | [reports/daemon_restart.txt](reports/daemon_restart.txt) |
+
+To recreate the views after collecting fresh reports:
+
+```bash
+python -m pip install Pillow
+python3 scripts/render-evidence-images.py
+```
+
+This recreates the evidence images from the saved files.

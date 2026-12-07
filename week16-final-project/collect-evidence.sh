@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 required=(
-    screenshots/README.md screenshots/manifest.json scripts/render-evidence-images.py
+    screenshots/manifest.json scripts/render-evidence-images.py
     inventory.ini site.yml vars.yml ansible.cfg requirements.yml requirements.txt
     files/index.html files/default.conf README.md final-evidence-report.md
     week16-diagnosis.md tech-lead-note.md troubleshooting-narrative.md

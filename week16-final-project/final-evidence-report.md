@@ -32,7 +32,7 @@ need successful runtime evidence; source code alone cannot establish them.
 
 ## Dark evidence views
 
-I included [dark transcript images](screenshots/README.md) for the project structure,
+I included [dark transcript images](README.md#evidence-images) for the project structure,
 initial commit, inventory, ping, playbook, settings, syntax/check mode, both run
 recaps, Docker state/logs/inspection, curl, permissions, README, rollback, Git history,
 and report checklist. Each image identifies its source, and the manifest records
@@ -51,7 +51,6 @@ files/default.conf
 files/index.html
 final-evidence-report.md
 inventory.ini
-reports/README.md
 reports/check_mode.txt
 reports/curl.txt
 reports/daemon_restart.txt
@@ -93,7 +92,6 @@ reports/syntax_check.txt
 reports/volume.txt
 requirements.txt
 requirements.yml
-screenshots/README.md
 screenshots/manifest.json
 screenshots/task01-first-commit.png
 screenshots/task01-structure.png

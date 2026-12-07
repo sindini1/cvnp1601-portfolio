@@ -141,7 +141,7 @@
     "title": "Task 4 | README and AI tool use statement",
     "source": "README.md",
     "selection": "README opening sections",
-    "source_sha256": "a1f2bf8ed168001a4bb4f1cf67c8985b59ee131ca15df7f57c042255e6ef97c0"
+    "source_sha256": "210e987004c9a435ee641588107e1d173c26794b75cbe4223eb07bcb9e8ee7cb"
   },
   {
     "file": "task04-rollback.png",
@@ -149,7 +149,7 @@
     "title": "Task 4 | Evidence before rollback; retain the volume",
     "source": "README.md",
     "selection": "Rollback and restoration section",
-    "source_sha256": "a1f2bf8ed168001a4bb4f1cf67c8985b59ee131ca15df7f57c042255e6ef97c0"
+    "source_sha256": "210e987004c9a435ee641588107e1d173c26794b75cbe4223eb07bcb9e8ee7cb"
   },
   {
     "file": "task05-git-history.png",
@@ -165,7 +165,7 @@
     "title": "Task 5 | Report header and production standards",
     "source": "final-evidence-report.md",
     "selection": "Header, execution scope, and all-six standards checklist",
-    "source_sha256": "7b92283e9523fa6b02270c9ba67ce3ab394c79b58c6f0e242972575bdc90a224"
+    "source_sha256": "8a204a7e280b5f33e82add1b50055a48fce9bb0f1585f1c7b5fd91462b8aea06"
   },
   {
     "file": "task06-daemon-restart.png",

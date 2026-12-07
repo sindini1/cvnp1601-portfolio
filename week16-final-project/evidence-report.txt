@@ -1,8 +1,7 @@
 CVNP1601 Week 16 evidence report
 Hostname: 949be5bab2b5
-UTC: 2026-12-07T16:42:57Z
+UTC: 2026-12-07T17:01:05Z
 
-FOUND    screenshots/README.md
 FOUND    screenshots/manifest.json
 FOUND    scripts/render-evidence-images.py
 FOUND    inventory.ini
