@@ -6,7 +6,7 @@ Ansible prepares a Debian/Ubuntu host and deploys a small internal support page
 in an unprivileged NGINX container. The deployment includes persistent storage,
 host-side verification, evidence collection, and a rollback that retains data.
 See [final-evidence-report.md](final-evidence-report.md) for actual execution status;
-file presence alone does not prove a successful deployment. My [dark evidence views](#evidence-images) collect the saved test output and source excerpts in one place.
+file presence alone does not prove a successful deployment. My [terminal screenshots](#evidence-images) collect the saved test output and source excerpts in one place.
 
 ## What I Can Do Now
 
@@ -54,7 +54,7 @@ Ansible is privileged for those host tasks; the web process runs as UID/GID 101.
 
 ## Inventory
 
-My lab VM is named `cvnp1601-lab`, and my Linux username is `sindini`.
+The cloud lab VM is named `cvnp1601-lab`, and the ordinary Linux account used for terminal captures is `sindini`. The workflow creates that actual account and sets the actual VM hostname before deployment.
 
 `inventory.ini` targets just the `[web]` group and defaults to `localhost` using
 a local connection and `/usr/bin/python3` on the managed host. Run it **inside the
@@ -216,8 +216,7 @@ tests volume-preserving rollback/restoration, and tests a Docker daemon restart.
 It uploads an artifact even after a failed run and commits the generated reports
 back to the same branch after a successful run. It does not alter Weeks 1–15. Documentation, screenshots, and report-only uploads do not trigger another deployment, so adding VM evidence later will preserve that evidence.
 
-Runner output is **CI evidence**, not evidence of a student-owned VM or of a full
-host reboot. If the instructor requires the personal lab VM or screenshots, rerun
+The screenshots and logs are **cloud VM evidence**. A full host reboot is a separate verification step. If the instructor requires the personal lab VM or their own VM screenshots, rerun
 there and add those captures. A passed workflow alone does not fulfill that extra
 environment requirement. Check the report before submitting.
 
@@ -235,18 +234,25 @@ Brightspace submission is a separate student action.
 
 ## Evidence images
 
-I formatted these views to match my Windows Terminal examples: black background,
-compact gray monospace text, and tight spacing. They are rendered from the saved
-reports and source files. The table links each image to its original file, and
-`screenshots/manifest.json` records source file hashes and excerpt details.
-The original reports retain the complete command output.
+The workflow captures these screenshots from a real terminal on a fresh
+GitHub-hosted Ubuntu 24.04 VM. Its actual hostname is `cvnp1601-lab`, and the
+ordinary terminal account is `sindini`. Bash expands the real username and
+hostname in the green prompt. The screenshots are captured directly from the
+terminal display, with no text drawn onto the image.
 
-The test reports were captured on the GitHub Actions Ubuntu host `runnervmdxvd2`.
-My lab VM is `cvnp1601-lab`. Original VM terminal screenshots can be added after
-running the project there.
+The authorized CI administrator runs the privileged deployment and Docker checks.
+The ordinary account gets no new sudo rights or Docker-group membership. Its
+terminal independently runs inventory, ping, syntax, identity, and HTTP checks,
+and displays the other saved command reports. The commands visible in each
+screenshot and `screenshots/manifest.json` identify exactly what was run.
 
-| Task | Evidence image | Original source |
+All capture software runs in the cloud VM. Nothing needs to be installed on the
+Windows work computer to view the workflow, reports, or screenshots in a browser.
+The VM is temporary; the evidence remains committed in this repository.
+
+| Task | Terminal screenshot | Original evidence |
 | --- | --- | --- |
+| VM | [Actual account and VM identity](screenshots/vm-identity.png) | [VM identity](reports/vm_identity.txt) |
 | 1 | [Task 1 | Initial repository structure](screenshots/task01-structure.png) | [reports/initial_structure.txt](reports/initial_structure.txt) |
 | 1 | [Task 1 | Initial Git commit](screenshots/task01-first-commit.png) | [reports/initial_commit.txt](reports/initial_commit.txt) |
 | 2 | [Task 2 | Scoped Ansible inventory](screenshots/task02-inventory.png) | [reports/inventory.txt](reports/inventory.txt) |
@@ -270,11 +276,7 @@ running the project there.
 | 5 | [Task 5 | Report header and production standards](screenshots/task05-final-report.png) | [final-evidence-report.md](final-evidence-report.md) |
 | 6 | [Additional test | Recovery after Docker restart](screenshots/task06-daemon-restart.png) | [reports/daemon_restart.txt](reports/daemon_restart.txt) |
 
-To recreate the views after collecting fresh reports:
-
-```bash
-python -m pip install Pillow
-python3 scripts/render-evidence-images.py
-```
-
-This recreates the evidence images from the saved files.
+To recreate the native screenshots, run **Week 16 - Deploy and collect evidence**
+from the repository's Actions tab. The pipeline checks all screenshot hashes and
+exit codes before committing the evidence. The capture implementation is in
+`scripts/capture-vm-terminal.py`.

@@ -13,8 +13,8 @@ root-owned, readable configuration and page files, and verifies their permission
 I validated inventory, ping, syntax, and check mode before two normal runs through
 GitHub Actions. The first run succeeded, and the second reported zero changes.
 I included independent Docker state, logs, inspection, file modes, and host-side
-HTTP checks to verify the running result. The report records the actual Ubuntu
-test host; my lab VM is named cvnp1601-lab.
+HTTP checks to verify the running result. The report records the actual cloud
+VM, cvnp1601-lab. Native terminal captures use its ordinary sindini account.
 
 Another administrator can install the documented dependencies and rerun the same
 playbook. Rollback captures logs and inspection output before stopping and removing

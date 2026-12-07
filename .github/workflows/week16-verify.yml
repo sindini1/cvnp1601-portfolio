@@ -17,6 +17,7 @@ on:
       - 'week16-final-project/scripts/assert-runtime.py'
       - 'week16-final-project/scripts/rollback.sh'
       - 'week16-final-project/scripts/capture.sh'
+      - 'week16-final-project/scripts/capture-vm-terminal.py'
       - '.github/workflows/week16-verify.yml'
 
 # This workflow writes only generated Week 16 evidence back to its current branch.
@@ -42,15 +43,28 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Configure the actual cloud lab VM and ordinary screenshot account
+        run: |
+          set -Eeuo pipefail
+          sudo hostnamectl set-hostname cvnp1601-lab
+          printf '127.0.1.1 cvnp1601-lab\n' | sudo tee -a /etc/hosts >/dev/null
+          sudo useradd --create-home --shell /bin/bash sindini
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xterm imagemagick fonts-liberation x11-utils
+          hostname
+          id sindini
+          systemd-detect-virt --vm
+          printf 'ANSIBLE_COLLECTIONS_PATH=/tmp/week16-collections\n' >> "$GITHUB_ENV"
+
       - name: Install the pinned controller and Docker collection
         working-directory: week16-final-project
         run: |
           python -m pip install -r requirements.txt
-          ansible-galaxy collection install -r requirements.yml
+          ansible-galaxy collection install -r requirements.yml -p /tmp/week16-collections
 
       - name: Deploy twice and capture independent evidence
         working-directory: week16-final-project
-        run: bash scripts/run-project.sh
+        run: DEFER_HANDOFF=1 bash scripts/run-project.sh
 
       - name: Verify rollback retains the volume, then restore the service
         working-directory: week16-final-project
@@ -73,7 +87,7 @@ jobs:
             systemctl is-enabled docker
             systemctl is-active docker
             for attempt in $(seq 1 30); do
-              if curl --fail --silent --show-error http://127.0.0.1:8080/healthz; then break; fi
+              if test "$(sudo docker inspect --format "{{.State.Health.Status}}" final-web)" = healthy; then break; fi
               sleep 2
             done
             curl --fail --silent --show-error --head http://127.0.0.1:8080/
@@ -82,11 +96,33 @@ jobs:
             printf "PASS: same container recovered after daemon restart. Host was not rebooted.\n"
           '
 
+      - name: Capture native terminal screenshots on the actual VM
+        working-directory: week16-final-project
+        run: |
+          set -Eeuo pipefail
+          bash scripts/verify-runtime.sh
+          capture_root=/home/sindini/cvnp1601-portfolio
+          sudo -u sindini -H git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" "$capture_root"
+          sudo -u sindini -H git -C "$capture_root" checkout --detach "$GITHUB_SHA"
+          sudo rsync -a --chown=sindini:sindini reports/ "$capture_root/week16-final-project/reports/"
+          result=0
+          sudo -u sindini -H env \
+            PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ANSIBLE_COLLECTIONS_PATH="$ANSIBLE_COLLECTIONS_PATH" \
+            GITHUB_ACTIONS=true GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_RUN_ID="$GITHUB_RUN_ID" \
+            python "$capture_root/week16-final-project/scripts/capture-vm-terminal.py" || result=$?
+          sudo rsync -a --chown="$(id -un):$(id -gn)" "$capture_root/week16-final-project/reports/" reports/
+          sudo rsync -a --delete --chown="$(id -un):$(id -gn)" "$capture_root/week16-final-project/screenshots/" screenshots/
+          sudo cp "$capture_root/week16-final-project/final-evidence-report.md" final-evidence-report.md
+          sudo chown "$(id -un):$(id -gn)" final-evidence-report.md
+          exit "$result"
+
       - name: Refresh the final report even if an earlier step failed
         if: always()
         working-directory: week16-final-project
         run: |
-          python3 scripts/render-report.py
+          if [[ '${{ job.status }}' != success ]]; then
+            python3 scripts/render-report.py
+          fi
           bash collect-evidence.sh
 
       - name: Preserve the run output as a downloadable artifact
@@ -96,6 +132,7 @@ jobs:
           name: week16-deployment-evidence
           path: |
             week16-final-project/reports/
+            week16-final-project/screenshots/
             week16-final-project/final-evidence-report.md
             week16-final-project/evidence-report.txt
           retention-days: 30
@@ -106,7 +143,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports final-evidence-report.md evidence-report.txt
+          git add reports screenshots final-evidence-report.md evidence-report.txt
           if ! git diff --cached --quiet; then
             git commit -m 'Record Week 16 deployment and verification evidence [skip ci]'
             git push origin "HEAD:${GITHUB_REF_NAME}"

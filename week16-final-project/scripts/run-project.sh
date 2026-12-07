@@ -5,7 +5,9 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 source scripts/capture.sh
 mkdir -p reports
 export ANSIBLE_NOCOLOR=1
-capture reports/environment.txt bash -c 'hostname; date -u +%FT%TZ; cat /etc/os-release; cat /proc/sys/kernel/random/boot_id; ansible --version'
+capture reports/environment.txt bash -c 'id; hostname; date -u +%FT%TZ; cat /etc/os-release; cat /proc/sys/kernel/random/boot_id; ansible --version'
+capture reports/initial_structure.txt git ls-tree -r --name-only bcd2f216bfba5cf463b32c827789881f01ee1678 -- .
+capture reports/initial_commit.txt git show --stat --oneline bcd2f216bfba5cf463b32c827789881f01ee1678 -- .
 capture reports/network_before.txt ss -ltn
 capture reports/inventory.txt ansible-inventory -i inventory.ini --list
 capture reports/ping.txt ansible web -i inventory.ini -m ping
@@ -23,5 +25,8 @@ PY
 bash scripts/verify-runtime.sh
 capture reports/git_history.txt git log -8 --oneline
 capture reports/git_diff.txt git diff --stat HEAD~1..HEAD
-python3 scripts/render-report.py
-bash collect-evidence.sh
+# CI finishes the handoff after recording the real terminal screenshots.
+if [[ ${DEFER_HANDOFF:-0} != 1 ]]; then
+    python3 scripts/render-report.py
+    bash collect-evidence.sh
+fi
